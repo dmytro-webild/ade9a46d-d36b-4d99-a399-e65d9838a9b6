@@ -6,7 +6,7 @@ import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoice
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import ContactVisitSlab from "@/components/sections/contact/ContactVisitSlab";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
-import LoaderMonogramDrawMedia from "@/components/loaders/LoaderMonogramDrawMedia";
+import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 import indoorPodiumPhoto from "@/assets/story-indoor-championships.png";
 import maryPetersPodiumPhoto from "@/assets/story-mary-peters-track.png";
 
@@ -17,9 +17,9 @@ export default function HomePage() {
         className="text-foreground/8"
       />
 
-      <LoaderMonogramDrawMedia
-        label="Galactic Web Development"
-        onComplete={() => {}}
+      <NameWipeLoader
+        name="Galactic Web Development"
+        logoSrc="https://storage.googleapis.com/webild/generated/logos/ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647805126.svg"
       />
 
       <div id="hero" data-webild-section="HeroShrinkSignedCardMedia" data-webild-section-id="HeroShrinkSignedCardMedia-1" data-section="hero" data-scene>
