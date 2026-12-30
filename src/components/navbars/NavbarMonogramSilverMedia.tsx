@@ -111,14 +111,19 @@ const NavbarMonogramSilverMedia = ({
         aria-label={brand}
         data-nav-chrome
         className={cn(
-          "fixed left-[var(--gutter)] top-[1rem] z-[80] flex h-[3rem] items-center transition-[color,translate] duration-500 lg:left-[1rem]",
+          "fixed left-[var(--gutter)] top-[0.875rem] z-[80] flex items-center transition-[color,translate] duration-500 lg:left-[1rem]",
           hidden && "-translate-y-[calc(100%+1.5rem)]",
           // An uploaded logo keeps its own colours. One we drew is an inline svg in one colour: white on a picture, else it inverts against the page.
           logoSrc ? "text-foreground has-[svg]:text-white has-[svg]:mix-blend-difference has-[svg]:data-over-photo:mix-blend-normal has-[svg]:data-over-photo:[filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_0_0.5rem_rgb(0_0_0/0.45))]" : open ? "text-deep-foreground" : light.logo ? "text-secondary-foreground" : "text-foreground mix-blend-difference",
         )}
       >
         {logoSrc ? (
-          <SiteLogo phoneMark src={logoSrc} alt={brand} decoding="async" className="h-[2.5rem] w-auto max-w-[min(16rem,50vw)] object-contain" />
+          <div className="flex flex-col items-center gap-[0.3rem]">
+            <SiteLogo src={logoSrc} alt="" decoding="async" className="h-[3.15rem] w-auto object-contain sm:h-[3.75rem]" />
+            <p className="whitespace-nowrap text-[0.55rem] font-semibold uppercase leading-none tracking-[0.14em] opacity-90 sm:text-[0.6rem]">
+              {brand}
+            </p>
+          </div>
         ) : mark.strokes.length > 0 ? (
           <svg aria-hidden="true" viewBox={mark.viewBox} fill="none" className="h-[2.75rem] w-auto overflow-visible">
             {mark.strokes.map(({ d, x }, i) => (

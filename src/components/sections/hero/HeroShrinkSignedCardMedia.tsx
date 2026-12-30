@@ -83,7 +83,8 @@ const HeroShrinkSignedCardMedia = ({
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
   const still = useMotionValue(0);
   const raw = reduce ? still : scrollYProgress;
-  const progress = useTransform(raw, (v) => (videoSrc ? clamp01((v - 2 / 3) * 3) : v));
+  // scrubTrack (220svh) completes after 120svh of scroll; total track (310svh) scrolls 210svh
+  const progress = useTransform(raw, (v) => (videoSrc ? clamp01((v - 120 / 210) / (90 / 210)) : v));
   const scrubTrack = useRef<HTMLDivElement>(null);
   const desktop = useMotionValue(1);
 
@@ -112,8 +113,8 @@ const HeroShrinkSignedCardMedia = ({
   const rows = marquee.filter(Boolean).slice(0, 2);
 
   return (
-    <section ref={track} aria-label={ariaLabel} className={cn("relative text-foreground", reduce ? "h-svh" : videoSrc ? "h-[400svh]" : "h-[170svh]", className)}>
-      {videoSrc && <div ref={scrubTrack} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[300svh]" />}
+    <section ref={track} aria-label={ariaLabel} className={cn("relative text-foreground", reduce ? "h-svh" : videoSrc ? "h-[310svh]" : "h-[170svh]", className)}>
+      {videoSrc && <div ref={scrubTrack} aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[220svh]" />}
       <div className="sticky top-0 h-svh overflow-hidden">
         {rows.length > 0 && (
           <motion.div

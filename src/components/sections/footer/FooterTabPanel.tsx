@@ -24,6 +24,7 @@ type FooterTabPanelProps = {
   socials?: Link[];
   buttonText?: string;
   buttonHref?: string;
+  email?: string;
   legal?: Link[];
   signaturePath?: string;
   ariaLabel?: string;
@@ -46,6 +47,7 @@ const FooterTabPanel = ({
   socials = [{ label: "X", href: "#" }, { label: "LinkedIn", href: "#" }, { label: "Instagram", href: "#" }],
   buttonText = "Enquire",
   buttonHref = "#contact",
+  email,
   legal = [{ label: "Privacy policy", href: "#" }, { label: "Terms", href: "#" }],
   signaturePath = SIGNATURE,
   ariaLabel,
@@ -80,7 +82,14 @@ const FooterTabPanel = ({
           <div className="relative mx-auto flex w-[var(--container)] flex-col items-center pt-[clamp(3.5rem,8vw,6.5rem)]">
             <div className="flex flex-col items-center">
               {logoSrc ? (
-                <SiteLogo src={logoSrc} alt={brand ?? ""} loading="lazy" decoding="async" className="mb-[clamp(1.25rem,2.5vw,2rem)] block h-[2.5rem] w-auto max-w-[14rem] object-contain" />
+                <div className="mb-[clamp(1.5rem,3vw,2.5rem)] flex flex-col items-center gap-[0.65rem]">
+                  <SiteLogo src={logoSrc} alt="" loading="lazy" decoding="async" className="block h-[clamp(4.5rem,7vw,6.25rem)] w-auto object-contain" />
+                  {brand && (
+                    <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.16em] text-deep-foreground/75">
+                      {brand}
+                    </p>
+                  )}
+                </div>
               ) : (
                 brand && <p className="mb-[clamp(1.25rem,2.5vw,2rem)] text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-deep-foreground/70">{brand}</p>
               )}
@@ -123,17 +132,29 @@ const FooterTabPanel = ({
             </div>
           )}
         </div>
-        {legal.length > 0 && (
-          <div className="relative flex justify-center px-[clamp(1rem,2.5vw,2rem)] pb-[clamp(1rem,2.5vw,1.75rem)] lg:justify-end">
-            <ul className="flex gap-5">
-            {legal.map((link, index) => (
-              <li key={index}>
-                <a href={link.href ?? "#"} className="text-[length:var(--text-label)] font-bold uppercase tracking-[var(--label-tracking)] hover:opacity-60">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-            </ul>
+        {(email || legal.length > 0) && (
+          <div className="relative flex flex-col items-center justify-between gap-3 px-[clamp(1rem,2.5vw,2rem)] pb-[clamp(1rem,2.5vw,1.75rem)] lg:flex-row">
+            {email ? (
+              <a
+                href={`mailto:${email.trim()}`}
+                className="text-[length:var(--text-label)] font-medium tracking-[var(--label-tracking)] text-deep-foreground/80 transition-opacity duration-[var(--dur-fast)] hover:opacity-60"
+              >
+                {email}
+              </a>
+            ) : (
+              <span />
+            )}
+            {legal.length > 0 && (
+              <ul className="flex gap-5">
+                {legal.map((link, index) => (
+                  <li key={index}>
+                    <a href={link.href ?? "#"} className="text-[length:var(--text-label)] font-bold uppercase tracking-[var(--label-tracking)] hover:opacity-60">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         )}
       </div>

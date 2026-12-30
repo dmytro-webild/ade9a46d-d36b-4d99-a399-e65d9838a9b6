@@ -77,7 +77,7 @@ const PricingSilverTiers = ({ heavyTitle = "Choose", serifTitle = "Your plan", d
                 {tier.badge && <p className="font-serif text-[length:var(--text-body)] italic leading-none opacity-80">{tier.badge}</p>}
               </div>
               <div className="flex flex-col gap-2">
-                <JetexTitle as="p" heavy={tier.price} delay={0.15 + index * 0.1} className="whitespace-nowrap text-[length:clamp(2.5rem,1.8rem+2.6vw,4.25rem)] font-extrabold uppercase tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-stretch:78%]" />
+                <JetexTitle as="p" heavy={tier.price} delay={0.15 + index * 0.1} className="whitespace-nowrap text-[length:min(clamp(2.25rem,1.6rem+2.2vw,4rem),22cqi)] font-extrabold uppercase tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-stretch:78%]" />
                 {tier.period && <p className="text-[length:var(--text-small)] opacity-60">{tier.period}</p>}
               </div>
               {tier.description && <p className="font-serif text-[length:var(--text-body-lg)] leading-[1.3] opacity-85">{tier.description}</p>}
