@@ -2,7 +2,6 @@ import HeroShrinkSignedCardMedia from "@/components/sections/hero/HeroShrinkSign
 import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
 import AboutFounderStory from "@/components/sections/about/AboutFounderStory";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
-import WebsitePreviewsShowcase, { type PreviewSiteItem } from "@/components/sections/previews/WebsitePreviewsShowcase";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import ContactVisitSlab from "@/components/sections/contact/ContactVisitSlab";
@@ -10,171 +9,6 @@ import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackgro
 import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 import indoorPodiumPhoto from "@/assets/story-indoor-championships.png";
 import maryPetersPodiumPhoto from "@/assets/story-mary-peters-track.png";
-
-const PREVIEW_WEBSITES: PreviewSiteItem[] = [
-  {
-    id: "northline-fitness",
-    title: "Northline Fitness",
-    category: "Coaching & Performance",
-    tierLabel: "Starter concept · €499",
-    description: "High-energy single-page site designed to turn visitors into booked training sessions fast.",
-    mockHandle: "northline-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg?_wi=1",
-    imageAlt: "Abstract blue digital light streaks across a dark metallic background",
-    accentColor: "#3b8cff",
-    bgTone: "#0d0f14",
-    inkTone: "#f3f5f8",
-    mutedTone: "#9ca4b3",
-    cardTone: "#151923",
-    heroEyebrow: "Strength & Speed Coaching",
-    heroHeadline: "Train with intent. Run faster.",
-    heroSubtext: "Structured 1-to-1 coaching programmes built around measurable progress, recovery, and race-day confidence.",
-    heroCta: "Book trial",
-    navLinks: ["Programmes", "Results", "Schedule"],
-    sectionTitle: "Built around your goals",
-    highlights: [
-      { title: "Personal plans", detail: "Weekly sessions shaped around your sport, schedule, and recovery." },
-      { title: "Track metrics", detail: "Simple check-ins so you can clearly see strength and speed gains." },
-      { title: "Direct access", detail: "Clear feedback between sessions without waiting days for replies." },
-    ],
-    ctaLine: "Ready to start your next training block?",
-  },
-  {
-    id: "harbour-roast",
-    title: "Harbour Roast",
-    category: "Specialty Coffee",
-    tierLabel: "Pro concept · €999",
-    description: "Warm editorial multi-page store showcase highlighting single-origin roasts and subscriptions.",
-    mockHandle: "harbour-roast-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg?_wi=1",
-    imageAlt: "Person working remotely on a laptop in a bright room",
-    accentColor: "#d99b52",
-    bgTone: "#14110f",
-    inkTone: "#f6f1ea",
-    mutedTone: "#b5a899",
-    cardTone: "#1e1915",
-    heroEyebrow: "Small-Batch Roastery",
-    heroHeadline: "Roasted fresh every Monday.",
-    heroSubtext: "Seasonal single-origin beans sourced carefully and shipped straight from our roastery to your morning cup.",
-    heroCta: "Shop beans",
-    navLinks: ["Roasts", "Subscriptions", "Story"],
-    sectionTitle: "Crafted for daily rituals",
-    highlights: [
-      { title: "Seasonal menu", detail: "Rotating lots highlighting bright citrus, cocoa, and stone-fruit notes." },
-      { title: "Flexible delivery", detail: "Pause, skip, or swap grind size anytime in two quick taps." },
-      { title: "Wholesale ready", detail: "Dedicated trade page making cafe enquiries effortless." },
-    ],
-    ctaLine: "Bring freshly roasted coffee straight to your door.",
-  },
-  {
-    id: "solis-architecture",
-    title: "Solis Studio",
-    category: "Architecture & Interiors",
-    tierLabel: "Pro concept · €999",
-    description: "Calm, portfolio-led site engineered to let architectural photography breathe across every screen.",
-    mockHandle: "solis-studio-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg?_wi=1",
-    imageAlt: "Business owner seated in a minimalist studio setting",
-    accentColor: "#684d27",
-    bgTone: "#f4f2ee",
-    inkTone: "#161616",
-    mutedTone: "#5f5b55",
-    cardTone: "#eae6df",
-    heroEyebrow: "Residential Architecture",
-    heroHeadline: "Spaces shaped by daylight.",
-    heroSubtext: "Thoughtful homes, extensions, and calm interiors designed around how people actually live and gather.",
-    heroCta: "View work",
-    navLinks: ["Projects", "Approach", "Contact"],
-    sectionTitle: "Designed from the ground up",
-    highlights: [
-      { title: "Concept studies", detail: "Clear spatial sketches and material boards before plans are locked." },
-      { title: "Full planning", detail: "Drawings, specs, and project notes kept organised in one place." },
-      { title: "Built to last", detail: "Natural materials chosen for light, warmth, and long-term durability." },
-    ],
-    ctaLine: "Planning a renovation or new build this year?",
-  },
-  {
-    id: "kestrel-physio",
-    title: "Kestrel Physio",
-    category: "Sports Recovery Clinic",
-    tierLabel: "Founding Offer concept · €200",
-    description: "Clean, reassuring clinic site built for fast mobile loading and frictionless appointment requests.",
-    mockHandle: "kestrel-physio-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg?_wi=1",
-    imageAlt: "Clean modern sports physiotherapy treatment room with natural light",
-    accentColor: "#2bb5a0",
-    bgTone: "#0f1517",
-    inkTone: "#f1f6f6",
-    mutedTone: "#9ab0b3",
-    cardTone: "#162024",
-    heroEyebrow: "Sports Injury & Rehab",
-    heroHeadline: "Get back moving with confidence.",
-    heroSubtext: "Clear diagnosis, hands-on treatment, and realistic rehab exercises tailored to runners, lifters, and active adults.",
-    heroCta: "Book slot",
-    navLinks: ["Treatments", "Pricing", "FAQ"],
-    sectionTitle: "Straightforward care, zero jargon",
-    highlights: [
-      { title: "Full assessment", detail: "60-minute initial visit focused on the real cause of your pain." },
-      { title: "Return to sport", detail: "Step-by-step loading plans built around your training calendar." },
-      { title: "Easy booking", detail: "Mobile-first request form so clients can reach out in seconds." },
-    ],
-    ctaLine: "Start your recovery plan this week.",
-  },
-  {
-    id: "vektor-flow",
-    title: "Vektor Flow",
-    category: "SaaS & Digital Product",
-    tierLabel: "Scale concept · €1,499",
-    description: "Sharp dark-mode product site built for software teams showcasing workflows, pricing, and demos.",
-    mockHandle: "vektor-flow-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/digital-devices-displaying-company-data_482257-119238.jpg",
-    imageAlt: "sleek dark mode analytics dashboard monitor",
-    accentColor: "#6e8bff",
-    bgTone: "#090b12",
-    inkTone: "#f2f4fb",
-    mutedTone: "#959db8",
-    cardTone: "#121625",
-    heroEyebrow: "Team Workflow Platform",
-    heroHeadline: "Ship projects without the chaos.",
-    heroSubtext: "Keep tasks, timelines, and client updates in one lightning-fast workspace your whole team enjoys opening.",
-    heroCta: "Start free",
-    navLinks: ["Features", "Pricing", "Docs"],
-    sectionTitle: "Everything moving in sync",
-    highlights: [
-      { title: "Live boards", detail: "Track milestones and blockers instantly without endless status meetings." },
-      { title: "Client portals", detail: "Share crisp progress views with stakeholders in a single link." },
-      { title: "Fast search", detail: "Find every file, note, and decision across projects in milliseconds." },
-    ],
-    ctaLine: "Bring clarity to every sprint and launch.",
-  },
-  {
-    id: "carrow-bakery",
-    title: "Carrow Bakery",
-    category: "Food & Hospitality",
-    tierLabel: "Starter concept · €499",
-    description: "Tactile, inviting showcase putting fresh menus, opening times, and event orders front and centre.",
-    mockHandle: "carrow-bakery-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/bakery_23-2148011506.jpg",
-    imageAlt: "artisan sourdough bread loaves rustic table",
-    accentColor: "#8f3a0e",
-    bgTone: "#f7f3ec",
-    inkTone: "#1f1914",
-    mutedTone: "#6b5f54",
-    cardTone: "#ede6da",
-    heroEyebrow: "Sourdough & Pastry",
-    heroHeadline: "Slow-fermented. Baked at dawn.",
-    heroSubtext: "Crisp crust country loaves, laminated pastries, and seasonal bakes made daily using stoneground flour.",
-    heroCta: "See menu",
-    navLinks: ["Menu", "Catering", "Visit"],
-    sectionTitle: "Fresh from the oven daily",
-    highlights: [
-      { title: "Daily loaves", detail: "Country white, seeded rye, and rosemary focaccia ready every morning." },
-      { title: "Weekend bakes", detail: "Small-batch cardamom knots and fruit galettes until sold out." },
-      { title: "Event orders", detail: "Quick enquiry form for brunch tables, cafes, and gatherings." },
-    ],
-    ctaLine: "Pre-order loaves or plan your next event table.",
-  },
-];
 
 export default function HomePage() {
   return (
@@ -202,7 +36,7 @@ export default function HomePage() {
             text: "Read my story",
             href: "#about"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg?_wi=2"
+          imageSrc="https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg"
           imageAlt="Abstract blue digital light streaks across a dark metallic background"
           marquee={[
             "For others, a site is an expense",
@@ -221,7 +55,6 @@ export default function HomePage() {
             "athlete",
             "dream"
           ]}
-          showSatellite
         />
       </div>
 
@@ -299,7 +132,7 @@ export default function HomePage() {
               serif: "True",
               title: "Speed",
               description: "Built to load quickly across phones, tablets, and desktop screens.",
-              imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg?_wi=2",
+              imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg",
               imageAlt: "Person working remotely on a laptop in a bright room",
               href: "#pricing-silver-tiers",
               linkText: "See packages"
@@ -308,7 +141,7 @@ export default function HomePage() {
               serif: "Clean",
               title: "Design",
               description: "Custom, mobile-friendly design focused on making it easy for visitors to get in touch.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg?_wi=2",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg",
               imageAlt: "Business owner seated in a minimalist studio setting",
               href: "#contact-visit-slab",
               linkText: "Send inquiry"
@@ -318,16 +151,6 @@ export default function HomePage() {
           coverImageAlt="Open notepad and pen beside a laptop during website planning"
           caption="Ulster, 2026"
           linkText="Explore"
-        />
-      </div>
-
-      <div id="previews" data-webild-section="WebsitePreviewsShowcase" data-webild-section-id="WebsitePreviewsShowcase-1" data-section="previews">
-        <WebsitePreviewsShowcase
-          eyebrow="Concept previews"
-          heavyTitle="Example"
-          serifTitle="websites"
-          description="Sample builds showing the speed, layout, and style we can craft for your brand. Drag the 3D showcase to explore or inspect any concept on desktop and mobile."
-          items={PREVIEW_WEBSITES}
         />
       </div>
 
@@ -448,7 +271,7 @@ export default function HomePage() {
           sentText="Thanks, I will reply soon"
           sendingText="Sending..."
           errorText="Not sent, please try again"
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg?_wi=2"
+          imageSrc="https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg"
           address=""
           phone=""
           email="galacticwebdevelopment@gmail.com"

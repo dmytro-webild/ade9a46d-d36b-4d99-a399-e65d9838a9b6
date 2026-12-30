@@ -5,7 +5,6 @@ import { useKitMotion } from "@/components/kit/kitMotion";
 import JetexTitle from "@/components/kit/JetexTitle";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
-import Tilt3DCard from "@/components/kit/Tilt3DCard";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -57,7 +56,6 @@ const PricingSilverTiers = ({ heavyTitle = "Choose", serifTitle = "Your plan", d
         <ul className={cn("grid gap-[var(--gap)]", columns(list.length))}>
           {list.map((tier, index) => (
             <li key={index} className="min-w-0">
-              <Tilt3DCard maxTilt={4} className="h-full rounded-[var(--radius-card)]">
               <ColorBlockReveal
                 flow
                 direction="right"
@@ -110,7 +108,6 @@ const PricingSilverTiers = ({ heavyTitle = "Choose", serifTitle = "Your plan", d
                 <CharacterStaggerButton unstyled text={tier.cta.text} href={tier.cta.href} className={cn("mt-auto w-full", tier.featured ? "btn-primary" : "btn-secondary")} />
               )}
               </ColorBlockReveal>
-              </Tilt3DCard>
             </li>
           ))}
         </ul>
