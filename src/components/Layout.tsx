@@ -36,12 +36,8 @@ export default function Layout() {
           }}
           contact={[
             {
-              label: "Email us",
-              href: "#contact-visit-slab"
-            },
-            {
-              label: "Call us",
-              href: "#contact-visit-slab"
+              label: "galacticwebdevelopment@gmail.com",
+              href: "mailto:galacticwebdevelopment@gmail.com"
             }
           ]}
           logoSrc="https://storage.googleapis.com/webild/generated/logos/ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647805126.svg"
@@ -52,6 +48,8 @@ export default function Layout() {
       </main>
       <footer data-webild-section="Footer" id="footer" data-section="footer">
         <FooterTabPanel
+          brand="Galactic Web Development"
+          email="galacticwebdevelopment@gmail.com"
           titleHeavy="Launch faster,"
           titleSerif="go further."
           imageSrc="https://img.b2bpic.net/free-photo/smiling-girl-student-looking-camera-sitting-cafe-table_1163-5164.jpg"

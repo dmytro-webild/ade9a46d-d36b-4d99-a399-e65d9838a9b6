@@ -1,12 +1,14 @@
 import HeroShrinkSignedCardMedia from "@/components/sections/hero/HeroShrinkSignedCardMedia";
 import AboutTwoVoiceStatement from "@/components/sections/about/AboutTwoVoiceStatement";
+import AboutFounderStory from "@/components/sections/about/AboutFounderStory";
 import ServicesSplitCoverSlide from "@/components/sections/features/ServicesSplitCoverSlide";
-import TestimonialFanStack from "@/components/sections/testimonial/TestimonialFanStack";
 import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoiceSteps";
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import ContactVisitSlab from "@/components/sections/contact/ContactVisitSlab";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
 import LoaderMonogramDrawMedia from "@/components/loaders/LoaderMonogramDrawMedia";
+import indoorPodiumPhoto from "@/assets/story-indoor-championships.png";
+import maryPetersPodiumPhoto from "@/assets/story-mary-peters-track.png";
 
 export default function HomePage() {
   return (
@@ -48,10 +50,77 @@ export default function HomePage() {
         <AboutTwoVoiceStatement
           monogram="GWD"
           label="Founder's story"
-          text="I am Gradie Luhuta, a young athlete turning track discipline into fast websites."
+          text="I am Gradie Luhuta, a 17-year-old athlete building fast websites to fund my track dream."
           serifWords={[
             "athlete",
-            "discipline"
+            "dream"
+          ]}
+        />
+      </div>
+
+      <div id="story" data-webild-section="AboutFounderStory" data-webild-section-id="AboutFounderStory-1" data-section="story">
+        <AboutFounderStory
+          label="Behind the business"
+          titleHeavy="Track ambition,"
+          titleSerif="self-funded."
+          facts={[
+            { label: "Age", value: "17 (turning 18 on Jan 30, 2027)" },
+            { label: "Club", value: "Finn Valley AC" },
+            { label: "Title", value: "Ulster Long Jump Champion" },
+            { label: "Focus", value: "Local businesses & growing beyond" }
+          ]}
+          paragraphs={[
+            "Competing at a serious level in track and field is far harder than most people realise — not because of the training, but because of the cost. Spikes, gear, travel, overnight trips to meets, entry fees, and recovery add up fast when you are chasing big marks.",
+            "Right now I am 17 — turning 18 on January 30, 2027 — training with Finn Valley AC as the current Ulster long jump champion. At this stage of athletics, you do not get handed a salary. If you want to keep progressing, travelling to stronger competitions, and showing up properly equipped, you have to find a way to back yourself.",
+            "That is why I built Galactic Web Development. Instead of waiting for funding to appear, I am putting the same focus and consistency I bring to the runway into building fast, clean websites for local businesses — funding my sporting journey honestly through real work that helps owners win more customers."
+          ]}
+          primaryButton={{
+            text: "Claim €200 founding offer",
+            href: "#pricing-silver-tiers"
+          }}
+          secondaryButton={{
+            text: "Email me directly",
+            href: "mailto:galacticwebdevelopment@gmail.com"
+          }}
+          photos={[
+            {
+              src: indoorPodiumPhoto,
+              alt: "Gradie Luhuta in blue singlet number 506 standing on the second-place podium at an indoor athletics championship, other athletes and official blurred for privacy",
+              caption: "Indoor Championships — 2nd place (#506)",
+              detail: "Blue singlet · left podium",
+              aspectClassName: "aspect-[486/630]"
+            },
+            {
+              src: maryPetersPodiumPhoto,
+              alt: "Gradie Luhuta in blue singlet number 199 standing on the first-place podium at Mary Peters Track, other athletes and official blurred for privacy",
+              caption: "Mary Peters Track — 1st place (#199)",
+              detail: "Blue singlet · centre podium",
+              aspectClassName: "aspect-[1079/1334]"
+            }
+          ]}
+          pillars={[
+            {
+              heavy: "Why back a",
+              serif: "young athlete",
+              intro: "Choosing Galactic Web Development does more than launch your website — it backs real effort and ambition from the ground up.",
+              points: [
+                "Your project directly helps cover real athletics expenses: gear, spikes, travel, competition trips, and training costs.",
+                "You are investing in a 17-year-old entrepreneur willing to work for his future rather than sit back and wait for support.",
+                "Because I am building my reputation from day one, every single client gets my full attention — no agency layers or shortcuts.",
+                "Starting local means you get a founder right in your corner who wants both your business and my sporting career to succeed."
+              ]
+            },
+            {
+              heavy: "What I bring",
+              serif: "to businesses",
+              intro: "Track discipline translates directly into how I design, build, communicate, and look after every site.",
+              points: [
+                "Fast, mobile-first websites tuned so local visitors can understand what you offer and contact you in seconds.",
+                "Athlete-level consistency: clear timelines, honest communication in plain English, and work delivered when promised.",
+                "Direct founder-to-owner access — email me directly and you talk straight to the person building and updating your site.",
+                "Ongoing care built in: every package includes a €50/month plan covering updates, edits, and ongoing support as you grow."
+              ]
+            }
           ]}
         />
       </div>
@@ -85,65 +154,6 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="testimonial" data-webild-section="TestimonialFanStack" data-webild-section-id="TestimonialFanStack-1" data-section="testimonial">
-        <TestimonialFanStack
-          monogram="Galactic Web Development"
-          heavyTitle="Trusted"
-          serifTitle="By local owners"
-          items={[
-            {
-              quote: "Our old site was slow on phones. Gradie rebuilt it cleanly and calls picked up right away.",
-              name: "Chloe Henderson",
-              role: "Florist owner",
-              imageSrc: "https://img.b2bpic.net/free-photo/urban-lifestyle-concept-young-beautiful-woman-sitting-outdoor-cafe-contemplating-city-life_1258-206062.jpg",
-              imageAlt: "Urban lifestyle concept young beautiful woman sitting in outdoor cafe contemplating city life"
-            },
-            {
-              quote: "Clear updates every week and zero jargon. Our new page loads fast for local drivers searching nearby.",
-              name: "Ryan Murphy",
-              role: "Garage owner",
-              imageSrc: "https://img.b2bpic.net/free-photo/african-american-student_1303-5178.jpg",
-              imageAlt: "African american student"
-            },
-            {
-              quote: "Clients find our services and prices right away now. Messages through the contact form doubled in weeks.",
-              name: "Hannah Okafor",
-              role: "Hair salon founder",
-              imageSrc: "https://img.b2bpic.net/free-photo/urban-meeting-woman-confidence-office-building_1134-851.jpg",
-              imageAlt: "urban meeting woman confidence office building"
-            },
-            {
-              quote: "Gradie built our new site ahead of schedule and made it simple. Local inquiries jumped 40% in the first month.",
-              name: "Imogen Webb",
-              role: "Local business owner",
-              imageSrc: "https://img.b2bpic.net/free-photo/attractive-blond-business-woman-white-shirt-eyeglasses-crossed-arms-grey-background_613910-11786.jpg",
-              imageAlt: "Attractive blond business woman in a white shirt, eyeglasses and crossed arms over grey background."
-            },
-            {
-              quote: "From the first call to launch day, Gradie kept every promise and fixed small tweaks the same evening.",
-              name: "Connor Barnes",
-              role: "Electrician",
-              imageSrc: "https://img.b2bpic.net/free-photo/serious-young-man-working-laptop-office_23-2148203999.jpg",
-              imageAlt: "Serious young man working on laptop at office"
-            },
-            {
-              quote: "Working with a young founder who trains hard and cares about detail gave us real confidence.",
-              name: "Abigail Coleman",
-              role: "Cafe owner",
-              imageSrc: "https://img.b2bpic.net/free-photo/indoor-shot-attractive-young-caucasian-woman-wearing-stylish-eyeglasses-smiling-happily-having-fun-pointing-her-index-finger-sideways_273609-1880.jpg",
-              imageAlt: "Indoor shot of attractive young Caucasian woman wearing stylish eyeglasses smiling happily, having fun and pointing her index finger sideways"
-            },
-            {
-              quote: "Clear pricing, clean layout, and quick replies every time. I recommend Gradie to fellow business owners.",
-              name: "Jacob Reid",
-              role: "Accountant",
-              imageSrc: "https://img.b2bpic.net/free-photo/serious-african-american-businessman_74855-1215.jpg",
-              imageAlt: "Serious African American businessman"
-            }
-          ]}
-        />
-      </div>
-
       <div id="process-two-voice-steps" data-webild-section="ProcessTwoVoiceSteps" data-webild-section-id="ProcessTwoVoiceSteps-1" data-section="process-two-voice-steps">
         <ProcessTwoVoiceSteps
           title="From first chat"
@@ -169,17 +179,37 @@ export default function HomePage() {
         <PricingSilverTiers
           heavyTitle="Clear pricing"
           serifTitle="by package"
+          description="Every package comes with a €50/month plan for ongoing support, updates, and changes. For my first 2 clients, I am building websites for €200 plus the €50/month plan."
           items={[
             {
+              name: "Founding Offer",
+              price: "€200",
+              period: "one-time build + €50/month plan",
+              description: "For my first 2 clients only as I launch Galactic Web Development.",
+              features: [
+                "Custom responsive website",
+                "Mobile-first speed & layout",
+                "Local SEO basics",
+                "Direct 1-to-1 founder contact",
+                "€50/month ongoing support, updates & changes"
+              ],
+              featured: true,
+              badge: "First 2 clients",
+              cta: {
+                text: "Claim founding spot",
+                href: "#contact-visit-slab"
+              }
+            },
+            {
               name: "Starter",
-              price: "£499",
-              period: "one-time project",
+              price: "€499",
+              period: "one-time build + €50/month plan",
               description: "A sharp single page to get you found online.",
               features: [
                 "1-page landing site",
                 "Mobile responsive layout",
                 "Local SEO basics",
-                "1 month of support"
+                "€50/month ongoing support, updates & changes"
               ],
               cta: {
                 text: "Ask about Starter",
@@ -188,17 +218,15 @@ export default function HomePage() {
             },
             {
               name: "Pro",
-              price: "£999",
-              period: "one-time project",
+              price: "€999",
+              period: "one-time build + €50/month plan",
               description: "A full site with custom branding for growing firms.",
               features: [
                 "5-page business site",
                 "Custom logo and branding",
                 "On-page SEO setup",
-                "3 months of support"
+                "€50/month ongoing support, updates & changes"
               ],
-              featured: true,
-              badge: "Most chosen",
               cta: {
                 text: "Ask about Pro",
                 href: "#contact-visit-slab"
@@ -206,14 +234,14 @@ export default function HomePage() {
             },
             {
               name: "Scale",
-              price: "£1,499",
-              period: "one-time project",
+              price: "€1,499",
+              period: "one-time build + €50/month plan",
               description: "Expanded reach for businesses selling beyond town.",
               features: [
                 "Up to 10 custom pages",
                 "Full brand identity kit",
                 "Speed and SEO tuning",
-                "6 months of support"
+                "€50/month ongoing support, updates & changes"
               ],
               cta: {
                 text: "Ask about Scale",
@@ -228,6 +256,7 @@ export default function HomePage() {
         <ContactVisitSlab
           title="Start"
           serifTitle="Your project"
+          description="Send a quick message about your business — or claim one of the first 2 client spots at €200 plus €50/month."
           openTitle="Direct reply"
           findLabel="Location"
           callLabel="Call"
@@ -245,7 +274,7 @@ export default function HomePage() {
           imageSrc="https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg"
           address=""
           phone=""
-          email=""
+          email="galacticwebdevelopment@gmail.com"
           hours={[]}
           askTime={false}
         />
