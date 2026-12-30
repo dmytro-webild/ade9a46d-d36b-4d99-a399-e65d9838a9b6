@@ -1,6 +1,7 @@
 "use client";
 
 import SiteLogo from "@/components/SiteLogo";
+import { Link } from "react-router-dom";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
@@ -105,10 +106,10 @@ const NavbarMonogramSilverMedia = ({
 
   return (
     <>
-      <a
+      <Link
         ref={logoRef}
-        href="#"
-        aria-label={brand}
+        to="/"
+        aria-label={`${brand} — Home`}
         data-nav-chrome
         className={cn(
           "fixed left-[var(--gutter)] top-[0.875rem] z-[80] flex items-center transition-[color,translate] duration-500 lg:left-[1rem]",
@@ -133,7 +134,7 @@ const NavbarMonogramSilverMedia = ({
         ) : (
           <p className="font-serif text-[1.75rem] italic leading-none">{mark.text || brand}</p>
         )}
-      </a>
+      </Link>
 
       <nav aria-label="Main" data-nav-chrome className={cn("fixed right-[var(--gutter)] top-[1rem] z-[80] flex items-center gap-[0.5rem] transition-[translate] duration-500 lg:right-[1rem]", hidden && "-translate-y-[calc(100%+1.5rem)]")}>
         {primaryButton && (
@@ -151,7 +152,7 @@ const NavbarMonogramSilverMedia = ({
           ref={menuRef}
           type="button"
           aria-expanded={open}
-          aria-label={open ? closeText : menuText}
+          aria-label={open ? `${closeText} navigation menu` : `Open ${menuText.toLowerCase()} navigation`}
           onClick={() => setOpen((value) => !value)}
           className={cn(
             "relative flex size-[3rem] items-center justify-center rounded-[var(--radius-button)] border backdrop-blur-[6px] transition-colors duration-500",
@@ -198,7 +199,7 @@ const NavbarMonogramSilverMedia = ({
                 {navItems.map((item, i) => (
                   <li key={`${i}-${item.href}`}>
                     <a href={item.href} onClick={close} className="group flex items-baseline gap-[0.75rem] py-[0.15rem] lg:gap-[1.25rem]">
-                      <p aria-hidden="true" className="w-[1.75rem] shrink-0 font-serif text-[length:var(--text-body)] italic leading-none text-deep-foreground/45 lg:w-[2.5rem]">
+                      <p aria-hidden="true" className="w-[1.75rem] shrink-0 font-serif text-[length:var(--text-body)] italic leading-none text-deep-foreground/75 lg:w-[2.5rem]">
                         {String(i + 1).padStart(2, "0")}
                       </p>
                       <div className="-mb-[0.12em] -ml-[0.12em] w-fit max-w-full pl-[0.12em] text-[length:clamp(2.75rem,9vw,6.5rem)]">
@@ -235,9 +236,9 @@ const NavbarMonogramSilverMedia = ({
               >
                 {contact.length > 0 && (
                   <div className="flex flex-col gap-[0.5rem] lg:items-end">
-                    <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/50">{contactTitle}</p>
+                    <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/75">{contactTitle}</p>
                     {contact.map((item, i) => (
-                      <a key={i} href={item.href} onClick={close} className="text-[length:var(--text-body)] leading-[1.4] text-deep-foreground/85 transition-colors duration-300 hover:text-accent">
+                      <a key={i} href={item.href} onClick={close} className="text-[length:var(--text-body)] leading-[1.4] text-deep-foreground/90 transition-colors duration-300 hover:text-accent">
                         {item.label}
                       </a>
                     ))}
@@ -248,7 +249,7 @@ const NavbarMonogramSilverMedia = ({
             </div>
 
             <div className="mx-auto mt-[2.5rem] flex w-[var(--container)] border-t border-deep-foreground/15 pt-[1rem]">
-              <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/50">{brand}</p>
+              <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-deep-foreground/75">{brand}</p>
             </div>
           </motion.div>
         )}

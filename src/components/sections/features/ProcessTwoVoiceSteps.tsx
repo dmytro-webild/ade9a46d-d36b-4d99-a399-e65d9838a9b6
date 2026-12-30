@@ -57,7 +57,7 @@ const ProcessTwoVoiceSteps = ({
           <div className="mb-[clamp(3rem,7vw,6rem)] flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <JetexTitle heavy={title} serif={serifTitle} />
             {description && (
-              <p className="max-w-[24em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-75 [overflow-wrap:anywhere]">{description}</p>
+              <p className="max-w-[24em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-85 [overflow-wrap:anywhere]">{description}</p>
             )}
           </div>
         )}
@@ -72,7 +72,7 @@ const ProcessTwoVoiceSteps = ({
                 transition={{ duration: kit.slow, ease: kit.easeInOut, delay: i * 0.08 }}
                 className="absolute inset-x-0 top-0 h-px origin-left bg-current opacity-25"
               />
-              <p aria-hidden="true" className="font-serif text-[length:var(--text-h3)] italic leading-none opacity-60">{String(i + 1).padStart(2, "0")}</p>
+              <p aria-hidden="true" className="font-serif text-[length:var(--text-h3)] italic leading-none opacity-75">{String(i + 1).padStart(2, "0")}</p>
               <JetexTitle as="h3" heavy={step.title} delay={0.1 + i * 0.08} className="text-[length:var(--text-h2)]" />
               {step.description && (
                 <motion.p
@@ -80,7 +80,7 @@ const ProcessTwoVoiceSteps = ({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.6 }}
                   transition={{ duration: kit.base, ease: kit.ease, delay: 0.3 + i * 0.08 }}
-                  className="col-start-2 max-w-[26em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-75 [overflow-wrap:anywhere] lg:col-start-3"
+                  className="col-start-2 max-w-[26em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-85 [overflow-wrap:anywhere] lg:col-start-3"
                 >
                   {step.description}
                 </motion.p>

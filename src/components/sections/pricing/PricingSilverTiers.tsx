@@ -73,14 +73,14 @@ const PricingSilverTiers = ({ heavyTitle = "Choose", serifTitle = "Your plan", d
                 className={cn("absolute inset-x-0 top-0 origin-left bg-current", tier.featured ? "h-[2px] opacity-90" : "h-px opacity-25")}
               />
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70">{tier.name}</p>
-                {tier.badge && <p className="font-serif text-[length:var(--text-body)] italic leading-none opacity-80">{tier.badge}</p>}
+                <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] opacity-85">{tier.name}</p>
+                {tier.badge && <p className="font-serif text-[length:var(--text-body)] italic leading-none text-accent">{tier.badge}</p>}
               </div>
               <div className="flex flex-col gap-2">
                 <JetexTitle as="p" heavy={tier.price} delay={0.15 + index * 0.1} className="whitespace-nowrap text-[length:min(clamp(2.25rem,1.6rem+2.2vw,4rem),22cqi)] font-extrabold uppercase tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-stretch:78%]" />
-                {tier.period && <p className="text-[length:var(--text-small)] opacity-60">{tier.period}</p>}
+                {tier.period && <p className="text-[length:var(--text-small)] opacity-80">{tier.period}</p>}
               </div>
-              {tier.description && <p className="font-serif text-[length:var(--text-body-lg)] leading-[1.3] opacity-85">{tier.description}</p>}
+              {tier.description && <p className="font-serif text-[length:var(--text-body-lg)] leading-[1.3] opacity-90">{tier.description}</p>}
               {tier.features && tier.features.length > 0 && (
                 <ul className="flex flex-col">
                   {tier.features.map((feature, featureIndex) => (

@@ -37,7 +37,7 @@ export default function HomePage() {
             href: "#about"
           }}
           imageSrc="https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg"
-          imageAlt="abstract blue digital light streaks"
+          imageAlt="Abstract blue digital light streaks across a dark metallic background"
           marquee={[
             "For others, a site is an expense",
             "For us, it is how you grow"
@@ -72,7 +72,7 @@ export default function HomePage() {
           paragraphs={[
             "Competing at a serious level in track and field is far harder than most people realise — not because of the training, but because of the cost. Spikes, gear, travel, overnight trips to meets, entry fees, and recovery add up fast when you are chasing big marks.",
             "Right now I am 17 — turning 18 on January 30, 2027 — training with Finn Valley AC as the current Ulster long jump champion. At this stage of athletics, you do not get handed a salary. If you want to keep progressing, travelling to stronger competitions, and showing up properly equipped, you have to find a way to back yourself.",
-            "That is why I built Galactic Web Development. Instead of waiting for funding to appear, I am putting the same focus and consistency I bring to the runway into building fast, clean websites for local businesses — funding my sporting journey honestly through real work that helps owners win more customers."
+            "That is why I built Galactic Web Development. Instead of waiting for funding to appear, I am putting the same focus and consistency I bring to the runway into building fast, clean websites for local businesses — funding my sporting journey honestly through real work that helps local owners reach customers online."
           ]}
           primaryButton={{
             text: "Claim €200 founding offer",
@@ -115,7 +115,7 @@ export default function HomePage() {
               serif: "to businesses",
               intro: "Track discipline translates directly into how I design, build, communicate, and look after every site.",
               points: [
-                "Fast, mobile-first websites tuned so local visitors can understand what you offer and contact you in seconds.",
+                "Fast, mobile-first websites designed so local visitors can quickly see what you offer and get in touch.",
                 "Athlete-level consistency: clear timelines, honest communication in plain English, and work delivered when promised.",
                 "Direct founder-to-owner access — email me directly and you talk straight to the person building and updating your site.",
                 "Ongoing care built in: every package includes a €50/month plan covering updates, edits, and ongoing support as you grow."
@@ -131,24 +131,24 @@ export default function HomePage() {
             {
               serif: "True",
               title: "Speed",
-              description: "Replace slow pages that lose visitors with fast load times tuned for real devices.",
+              description: "Built to load quickly across phones, tablets, and desktop screens.",
               imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg",
-              imageAlt: "European business man in white shirt does distance work",
+              imageAlt: "Person working remotely on a laptop in a bright room",
               href: "#pricing-silver-tiers",
               linkText: "See packages"
             },
             {
               serif: "Clean",
               title: "Design",
-              description: "Swap dated templates and clunky mobile layouts for custom design built to convert.",
+              description: "Custom, mobile-friendly design focused on making it easy for visitors to get in touch.",
               imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg",
-              imageAlt: "Woman in black outfit sitting on white background",
+              imageAlt: "Business owner seated in a minimalist studio setting",
               href: "#contact-visit-slab",
               linkText: "Send inquiry"
             }
           ]}
           coverImageSrc="https://img.b2bpic.net/free-photo/close-up-notepad-near-laptop_23-2147768840.jpg"
-          coverImageAlt="Close-up notepad near laptop"
+          coverImageAlt="Open notepad and pen beside a laptop during website planning"
           caption="Ulster, 2026"
           linkText="Explore"
         />
@@ -204,7 +204,7 @@ export default function HomePage() {
               name: "Starter",
               price: "€499",
               period: "one-time build + €50/month plan",
-              description: "A sharp single page to get you found online.",
+              description: "A focused single-page website to present your business clearly online.",
               features: [
                 "1-page landing site",
                 "Mobile responsive layout",
@@ -236,11 +236,11 @@ export default function HomePage() {
               name: "Scale",
               price: "€1,499",
               period: "one-time build + €50/month plan",
-              description: "Expanded reach for businesses selling beyond town.",
+              description: "A larger website built for businesses serving wider areas.",
               features: [
                 "Up to 10 custom pages",
                 "Full brand identity kit",
-                "Speed and SEO tuning",
+                "Performance and on-page SEO setup",
                 "€50/month ongoing support, updates & changes"
               ],
               cta: {
@@ -261,7 +261,7 @@ export default function HomePage() {
           findLabel="Location"
           callLabel="Call"
           writeLabel="Email"
-          imageAlt="Portrait of white man sitting at table"
+          imageAlt="Person seated at a table working"
           nameLabel="Your name"
           emailLabel="Email address"
           dayLabel="Day"

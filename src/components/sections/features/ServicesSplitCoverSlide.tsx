@@ -108,7 +108,7 @@ const ServicesSplitCoverSlide = ({
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.6 }}
                       transition={{ duration: kit.base, ease: kit.ease, delay: 0.4 + i * 0.12 }}
-                      className="mt-4 max-w-[19em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-75 [overflow-wrap:anywhere]"
+                      className="mt-4 max-w-[19em] text-pretty text-[length:var(--text-body)] leading-[1.45] opacity-85 [overflow-wrap:anywhere]"
                     >
                       {offer.description}
                     </motion.p>
