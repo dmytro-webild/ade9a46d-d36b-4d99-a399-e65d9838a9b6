@@ -10,11 +10,11 @@
 
 /* webild:theme-ai */
 :root {
-  --primary-cta: #e6e8eb;
-  --primary-cta-text: #0b0b0c;
+  --primary-cta: #3b8cff;
+  --primary-cta-text: #050506;
   --secondary-cta: #eeeeec;
   --secondary-cta-text: #0b0b0c;
-  --background-accent: #f0c4bc;
+  --background-accent: #3b8cff;
 
   --background: #0b0b0c;
   --foreground: #f4f4f2;
@@ -29,14 +29,14 @@
   --muted: #1a1a1c;
   --muted-foreground: #a7abb0;
   --accent: var(--background-accent);
-  --accent-foreground: #0b0b0c;
+  --accent-foreground: #050506;
   --deep: #050506;
   --deep-foreground: #f4f4f2;
   --destructive: #f26a1b;
   --destructive-foreground: #0b0b0c;
   --border: #2a2a2d;
   --input: #2a2a2d;
-  --ring: #d9dbdf;
+  --ring: #3b8cff;
 
   --font-heading: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Mona Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -206,9 +206,9 @@
   }
 
   .btn-primary {
-    background: linear-gradient(118deg, color-mix(in srgb, var(--primary) 70%, white), var(--primary) 55%, color-mix(in srgb, var(--primary) 82%, var(--muted-foreground)));
+    background: linear-gradient(118deg, color-mix(in srgb, var(--primary) 78%, white), var(--primary) 55%, color-mix(in srgb, var(--primary) 88%, var(--deep)));
     color: var(--primary-foreground);
-    box-shadow: 0 0.5rem 1.25rem -0.75rem color-mix(in srgb, var(--deep) 60%, transparent), inset 0 1px 0 color-mix(in srgb, white 70%, transparent);
+    box-shadow: 0 0.5rem 1.4rem -0.6rem color-mix(in srgb, var(--primary) 45%, transparent), inset 0 1px 0 color-mix(in srgb, white 50%, transparent);
   }
 
   .btn-secondary {
@@ -222,6 +222,11 @@
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
     transform: translateY(-2px);
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    box-shadow: 0 0.75rem 1.85rem -0.55rem color-mix(in srgb, var(--primary) 62%, transparent), inset 0 1px 0 color-mix(in srgb, white 65%, transparent);
   }
 
   .btn-secondary:hover,
@@ -310,9 +315,9 @@
     position: absolute;
     inset: -15%;
     background-image:
-      radial-gradient(45% 35% at 68% 92%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%),
-      radial-gradient(30% 28% at 22% 86%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%),
-      radial-gradient(35% 30% at 28% 14%, color-mix(in srgb, var(--foreground) 4%, transparent), transparent 70%);
+      radial-gradient(45% 35% at 68% 92%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      radial-gradient(32% 30% at 22% 86%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%),
+      radial-gradient(35% 30% at 28% 14%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
     animation: jetex-haze 36s ease-in-out infinite alternate;
     will-change: transform;
   }

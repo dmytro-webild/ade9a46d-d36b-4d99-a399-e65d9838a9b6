@@ -131,8 +131,8 @@ const FooterTabPanel = ({
           <div className="relative mx-auto flex w-[var(--container)] flex-col items-center pt-[clamp(3.5rem,8vw,6.5rem)]">
             <div className="flex flex-col items-center">
               {logoSrc ? (
-                <div className="mb-[clamp(1.5rem,3vw,2.5rem)] flex flex-col items-center gap-[0.65rem]">
-                  <SiteLogo src={logoSrc} alt="" loading="lazy" decoding="async" className="block h-[clamp(4.5rem,7vw,6.25rem)] w-auto object-contain" />
+                <div className="mb-[clamp(1.25rem,2.5vw,2rem)] flex flex-col items-center gap-[0.5rem]">
+                  <SiteLogo src={logoSrc} alt="" loading="lazy" decoding="async" className="block h-[clamp(3rem,4.75vw,4.25rem)] w-auto object-contain" />
                   {brand && (
                     <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[0.16em] text-deep-foreground/85">
                       {brand}
@@ -142,8 +142,8 @@ const FooterTabPanel = ({
               ) : (
                 brand && <p className="mb-[clamp(1.25rem,2.5vw,2rem)] text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-deep-foreground/85">{brand}</p>
               )}
-              <JetexTitle heavy={titleHeavy} serif={titleSerif} align="center" className="text-[length:var(--text-display)]" />
-              <svg aria-hidden="true" viewBox="0 0 300 100" className="pointer-events-none mt-[clamp(0.5rem,1.5vw,1rem)] w-[clamp(8rem,16vw,13rem)] text-deep-foreground" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <JetexTitle heavy={titleHeavy} serif={titleSerif} align="center" serifClassName="text-accent" className="text-[length:var(--text-display)]" />
+              <svg aria-hidden="true" viewBox="0 0 300 100" className="pointer-events-none mt-[clamp(0.5rem,1.5vw,1rem)] w-[clamp(8rem,16vw,13rem)] text-accent" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <motion.path
                   d={signaturePath}
                   initial={reduce ? false : { pathLength: 0 }}

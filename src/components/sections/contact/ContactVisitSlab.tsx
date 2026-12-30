@@ -166,7 +166,7 @@ const ContactVisitSlab = ({
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(2.5rem,5vw,4.5rem)]">
         <div className="grid grid-cols-1 gap-[clamp(2rem,5vw,4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div style={{ "--fit": `${145 / longest}cqi` } as CSSProperties} className="flex w-full min-w-0 flex-col gap-[clamp(1rem,1.6vw,1.5rem)] [container-type:inline-size]">
-            <JetexTitle heavy={title} serif={serifTitle} className="text-[length:min(var(--text-h1),var(--fit))]" />
+            <JetexTitle heavy={title} serif={serifTitle} serifClassName="text-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))]" className="text-[length:min(var(--text-h1),var(--fit))]" />
             {description && <p className="max-w-[24rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.4] text-secondary-foreground/85">{description}</p>}
             {dataNote && <p className="max-w-[24rem] text-pretty text-[length:var(--text-small)] leading-[1.5] text-secondary-foreground/75">{dataNote}</p>}
           </div>
@@ -196,7 +196,7 @@ const ContactVisitSlab = ({
                   aria-describedby={fieldErrors.name ? `${uid}-name-error` : undefined}
                   autoComplete="name"
                   onChange={() => clearFieldError("name")}
-                  className="min-h-11 w-full min-w-0 border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                  className="min-h-11 w-full min-w-0 border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))]"
                 />
                 {fieldErrors.name && (
                   <p id={`${uid}-name-error`} role="alert" className={errorTextClass}>
@@ -218,7 +218,7 @@ const ContactVisitSlab = ({
                   aria-describedby={fieldErrors.email ? `${uid}-email-error` : undefined}
                   autoComplete="email"
                   onChange={() => clearFieldError("email")}
-                  className="min-h-11 w-full min-w-0 border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                  className="min-h-11 w-full min-w-0 border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))]"
                 />
                 {fieldErrors.email && (
                   <p id={`${uid}-email-error`} role="alert" className={errorTextClass}>
@@ -242,7 +242,7 @@ const ContactVisitSlab = ({
                       aria-invalid={Boolean(fieldErrors.day)}
                       aria-describedby={fieldErrors.day ? `${uid}-day-error` : undefined}
                       onChange={() => clearFieldError("day")}
-                      className="min-h-11 w-full min-w-0 appearance-none rounded-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                      className="min-h-11 w-full min-w-0 appearance-none rounded-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))]"
                     />
                     {fieldErrors.day && (
                       <p id={`${uid}-day-error`} role="alert" className={errorTextClass}>
@@ -263,7 +263,7 @@ const ContactVisitSlab = ({
                       aria-invalid={Boolean(fieldErrors.time)}
                       aria-describedby={fieldErrors.time ? `${uid}-time-error` : undefined}
                       onChange={() => clearFieldError("time")}
-                      className="min-h-11 w-full min-w-0 appearance-none rounded-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                      className="min-h-11 w-full min-w-0 appearance-none rounded-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))]"
                     />
                     {fieldErrors.time && (
                       <p id={`${uid}-time-error`} role="alert" className={errorTextClass}>
@@ -286,7 +286,7 @@ const ContactVisitSlab = ({
                   aria-describedby={fieldErrors.message ? `${uid}-message-error` : undefined}
                   onChange={() => clearFieldError("message")}
                   rows={askTime ? 2 : 3}
-                  className="w-full min-w-0 resize-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] leading-[1.45] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                  className="w-full min-w-0 resize-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] leading-[1.45] transition-colors duration-[var(--dur-fast)] focus:border-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))]"
                 />
                 {fieldErrors.message && (
                   <p id={`${uid}-message-error`} role="alert" className={errorTextClass}>
@@ -311,7 +311,7 @@ const ContactVisitSlab = ({
                     aria-required="true"
                     aria-invalid={Boolean(fieldErrors.consent)}
                     aria-describedby={fieldErrors.consent ? `${uid}-consent-error` : undefined}
-                    className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[var(--secondary-foreground)]"
+                    className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))]"
                   />
                   <label
                     htmlFor={`${uid}-consent`}
@@ -411,7 +411,7 @@ const ContactVisitSlab = ({
                 {ways.map((way) => (
                   <li key={way.href} className="min-w-0 border-b border-deep-foreground/20 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0">
                     <a href={way.href} target={way.external ? "_blank" : undefined} rel={way.external ? "noopener noreferrer" : undefined} className="flex h-full flex-col gap-2 py-[clamp(1.25rem,2.4vw,2rem)] transition-opacity duration-[var(--dur-fast)] hover:opacity-75 lg:px-[clamp(1.25rem,3.5vw,3.25rem)]">
-                      <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-deep-foreground/75">{way.label}</p>
+                      <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-accent">{way.label}</p>
                       <p className="text-pretty font-serif text-[length:calc(var(--text-h3)*0.75)] font-normal leading-[1.2] [overflow-wrap:anywhere]">{way.value}</p>
                     </a>
                   </li>

@@ -59,6 +59,7 @@ export default function LegalPageLayout({
               as="h1"
               heavy={titleHeavy}
               serif={titleSerif}
+              serifClassName="text-accent"
               className="text-[length:var(--text-display)] leading-[0.9]"
             />
           </div>

@@ -99,6 +99,7 @@ const ServicesSplitCoverSlide = ({
                     serif={offer.serif}
                     heavy={offer.title}
                     serifFirst
+                    serifClassName="text-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))]"
                     delay={0.2 + i * 0.12}
                     className="text-[length:min(var(--text-h1),var(--fit))]"
                   />
@@ -116,7 +117,7 @@ const ServicesSplitCoverSlide = ({
                   {offer.href && (
                     <a href={offer.href} className="btn-link mt-6">
                       {offer.linkText ?? linkText}
-                      <svg aria-hidden viewBox="0 0 12 12" className="size-3 fill-none stroke-current stroke-[1.5]">
+                      <svg aria-hidden viewBox="0 0 12 12" className="size-3 fill-none stroke-[color-mix(in_srgb,var(--accent)_56%,var(--secondary-foreground))] stroke-[1.75]">
                         <path d="M3 9 9 3M4 3h5v5" />
                       </svg>
                     </a>

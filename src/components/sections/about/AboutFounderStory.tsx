@@ -64,7 +64,7 @@ const StoryPhotoFigure = ({ photo, delay = 0 }: { photo: StoryPhoto; delay?: num
           className="size-full object-cover"
         />
       </div>
-      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-foreground/15 pt-3">
+      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-accent/45 pt-3">
         <p className="text-[length:var(--text-small)] font-medium text-foreground/90">{photo.caption}</p>
         {photo.detail && (
           <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
@@ -101,11 +101,11 @@ const AboutFounderStory = ({
         <div className="grid grid-cols-1 gap-[clamp(2rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
           <div className="flex min-w-0 flex-col gap-[clamp(1.25rem,2.5vw,2rem)]">
             {label && (
-              <p className="text-[length:var(--text-label)] font-medium uppercase leading-none tracking-[var(--label-tracking)] text-muted-foreground">
+              <p className="text-[length:var(--text-label)] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-accent">
                 {label}
               </p>
             )}
-            <JetexTitle heavy={titleHeavy} serif={titleSerif} className="text-[length:var(--text-h1)]" />
+            <JetexTitle heavy={titleHeavy} serif={titleSerif} serifClassName="text-accent" className="text-[length:var(--text-h1)]" />
             {facts.length > 0 && (
               <dl className="mt-2 grid grid-cols-1 gap-4 border-t border-foreground/15 pt-5 sm:grid-cols-2 lg:grid-cols-1">
                 {facts.map((fact) => (
@@ -172,13 +172,14 @@ const AboutFounderStory = ({
                 colorClassName="bg-current"
                 delay={index * 0.1}
                 className="h-full rounded-[var(--radius-card)]"
-                contentClassName="kit-card flex h-full flex-col gap-[clamp(1.25rem,2vw,1.75rem)] p-[clamp(1.5rem,3vw,2.5rem)]"
+                contentClassName="kit-card flex h-full flex-col gap-[clamp(1.25rem,2vw,1.75rem)] border-t-2 border-accent p-[clamp(1.5rem,3vw,2.5rem)]"
               >
                 <div className="flex flex-col gap-3">
                   <JetexTitle
                     as="h3"
                     heavy={pillar.heavy}
                     serif={pillar.serif}
+                    serifClassName="text-accent"
                     className="text-[length:var(--text-h2)]"
                   />
                   <p className="max-w-[34rem] text-pretty text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">

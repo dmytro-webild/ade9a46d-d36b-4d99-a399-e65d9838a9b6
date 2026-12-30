@@ -119,8 +119,8 @@ const NavbarMonogramSilverMedia = ({
         )}
       >
         {logoSrc ? (
-          <div className="flex flex-col items-center gap-[0.3rem]">
-            <SiteLogo src={logoSrc} alt="" decoding="async" className="h-[3.15rem] w-auto object-contain sm:h-[3.75rem]" />
+          <div className="flex flex-col items-center gap-[0.25rem]">
+            <SiteLogo src={logoSrc} alt="" decoding="async" className="h-[2.25rem] w-auto object-contain sm:h-[2.6rem]" />
             <p className="whitespace-nowrap text-[0.55rem] font-semibold uppercase leading-none tracking-[0.14em] opacity-90 sm:text-[0.6rem]">
               {brand}
             </p>

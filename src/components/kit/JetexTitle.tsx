@@ -15,10 +15,11 @@ type JetexTitleProps = {
   align?: "left" | "center";
   delay?: number;
   className?: string;
+  serifClassName?: string;
   inViewMargin?: ComponentProps<typeof ColorBlockReveal>["inViewMargin"];
 };
 
-const JetexTitle = ({ heavy, serif, serifFirst = false, as = "h2", align = "left", delay = 0, className, inViewMargin }: JetexTitleProps) => {
+const JetexTitle = ({ heavy, serif, serifFirst = false, as = "h2", align = "left", delay = 0, className, serifClassName, inViewMargin }: JetexTitleProps) => {
   const Tag = as === "p" ? "div" : as;
   const lines = [
     heavy ? { text: heavy, serif: false } : null,
@@ -39,7 +40,7 @@ const JetexTitle = ({ heavy, serif, serifFirst = false, as = "h2", align = "left
           className="w-fit max-w-full"
           contentClassName={cn("block pb-[0.06em]", line.serif && "font-serif font-normal uppercase tracking-[-0.01em] [font-stretch:100%]")}
         >
-          <div className={line.serif ? "opacity-75" : undefined}>{line.text}</div>
+          <div className={line.serif ? (serifClassName ?? "opacity-75") : undefined}>{line.text}</div>
         </ColorBlockReveal>
       ))}
     </Tag>
