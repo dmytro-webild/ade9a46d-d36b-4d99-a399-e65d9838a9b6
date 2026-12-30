@@ -172,7 +172,7 @@ const sections: LegalSectionItem[] = [
           We take reasonable technical and organisational steps to protect inquiries, including encrypted HTTPS delivery, minimal data collection, and restricted inbox access. No internet transmission can be guaranteed completely immune from risk.
         </p>
         <p>
-          We do <strong>not</strong> carry out automated decision-making or profiling. Our web development services are intended for business owners and adults aged 18 or over; we do not knowingly collect personal data from children under 16 via this website.
+          We do <strong>not</strong> carry out automated decision-making or profiling. Our web development services are intended for clients and adults aged 18 or over; we do not knowingly collect personal data from children under 16 via this website.
         </p>
         <p>
           Related documents: <Link to="/cookie-policy">Cookie Policy</Link>,{" "}

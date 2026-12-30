@@ -88,7 +88,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          Galactic Web Development operates from Ireland and serves local businesses in the Ulster region and beyond. Relevant frameworks include:
+          Galactic Web Development operates from Ireland and works with clients worldwide. Relevant frameworks include:
         </p>
         <ul>
           <li>
