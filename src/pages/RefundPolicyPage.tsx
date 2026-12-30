@@ -7,7 +7,7 @@ const sections: LegalSectionItem[] = [
     heading: "Fair, clear refund & cancellation terms",
     content: (
       <p>
-        This policy explains how cancellations and refunds work for custom website builds (including the €200 Founding Offer) and the <strong>€50/month ongoing support plan</strong> offered by Galactic Web Development. Nothing in this policy affects your statutory rights under the Irish Consumer Rights Act 2022 or applicable EU/UK consumer protection law.
+        This policy explains how cancellations and refunds work for custom website builds (including the €200 Founding Offer) and the <strong>monthly ongoing support plan</strong> (€50/month for Founding Offer and Starter, €100/month for Pro, and €200/month for Scale) offered by Galactic Web Development. Nothing in this policy affects your statutory rights under the Irish Consumer Rights Act 2022 or applicable EU/UK consumer protection law.
       </p>
     ),
   },
@@ -30,11 +30,11 @@ const sections: LegalSectionItem[] = [
   },
   {
     id: "monthly-support",
-    heading: "€50/month ongoing support plan",
+    heading: "Monthly ongoing support plan",
     content: (
       <ul>
         <li>
-          You can cancel the €50/month support plan at any time by emailing{" "}
+          You can cancel your monthly support plan at any time by emailing{" "}
           <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>{" "}
           with at least <strong>14 days&apos; notice</strong> before your next billing date.
         </li>
@@ -94,7 +94,7 @@ export default function RefundPolicyPage() {
     <LegalPageLayout
       titleHeavy="Refund"
       titleSerif="policy"
-      summary="Straightforward cancellation and refund terms for one-time website builds, the Founding Offer, and the €50/month support plan."
+      summary="Straightforward cancellation and refund terms for one-time website builds, the Founding Offer, and the monthly support plans."
       sections={sections}
       currentPath="/refund-policy"
     />
