@@ -27,7 +27,7 @@ export default function HomePage() {
           introDelay={2.6}
           eyebrow="Built to go the distance"
           title="Galactic Web Development"
-          serifTitle="Fast sites for local businesses"
+          serifTitle="Fast, custom websites"
           primaryButton={{
             text: "Send an inquiry",
             href: "#contact-visit-slab"
@@ -67,12 +67,12 @@ export default function HomePage() {
             { label: "Age", value: "17 (turning 18 on Jan 30, 2027)" },
             { label: "Club", value: "Finn Valley AC" },
             { label: "Title", value: "Ulster Long Jump Champion" },
-            { label: "Focus", value: "Local businesses & growing beyond" }
+            { label: "Focus", value: "Custom sites, built for speed" }
           ]}
           paragraphs={[
             "Competing at a serious level in track and field is far harder than most people realise — not because of the training, but because of the cost. Spikes, gear, travel, overnight trips to meets, entry fees, and recovery add up fast when you are chasing big marks.",
             "Right now I am 17 — turning 18 on January 30, 2027 — training with Finn Valley AC as the current Ulster long jump champion. At this stage of athletics, you do not get handed a salary. If you want to keep progressing, travelling to stronger competitions, and showing up properly equipped, you have to find a way to back yourself.",
-            "That is why I built Galactic Web Development. Instead of waiting for funding to appear, I am putting the same focus and consistency I bring to the runway into building fast, clean websites for local businesses — funding my sporting journey honestly through real work that helps local owners reach customers online."
+            "That is why I built Galactic Web Development. Instead of waiting for funding to appear, I am putting the same focus and consistency I bring to the runway into building fast, clean websites — funding my sporting journey honestly through real work that helps clients show up sharply and reach people online."
           ]}
           primaryButton={{
             text: "Claim €200 founding offer",
@@ -107,17 +107,17 @@ export default function HomePage() {
                 "Your project directly helps cover real athletics expenses: gear, spikes, travel, competition trips, and training costs.",
                 "You are investing in a 17-year-old entrepreneur willing to work for his future rather than sit back and wait for support.",
                 "Because I am building my reputation from day one, every single client gets my full attention — no agency layers or shortcuts.",
-                "Starting local means you get a founder right in your corner who wants both your business and my sporting career to succeed."
+                "Working directly with me means you get a founder right in your corner who wants both your project and my sporting career to succeed."
               ]
             },
             {
               heavy: "What I bring",
-              serif: "to businesses",
+              serif: "to every project",
               intro: "Track discipline translates directly into how I design, build, communicate, and look after every site.",
               points: [
-                "Fast, mobile-first websites designed so local visitors can quickly see what you offer and get in touch.",
+                "Fast, mobile-first websites designed so visitors can quickly see what you offer and get in touch.",
                 "Athlete-level consistency: clear timelines, honest communication in plain English, and work delivered when promised.",
-                "Direct founder-to-owner access — email me directly and you talk straight to the person building and updating your site.",
+                "Direct founder-to-client access — email me directly and you talk straight to the person building and updating your site.",
                 "Ongoing care built in: every package includes a €50/month plan covering updates, edits, and ongoing support as you grow."
               ]
             }
@@ -161,7 +161,7 @@ export default function HomePage() {
           items={[
             {
               title: "Discovery",
-              description: "We talk through your business, your customers, and what the site needs to do."
+              description: "We talk through your goals, your audience, and what the site needs to do."
             },
             {
               title: "Build",
@@ -189,7 +189,7 @@ export default function HomePage() {
               features: [
                 "Custom responsive website",
                 "Mobile-first speed & layout",
-                "Local SEO basics",
+                "On-page SEO basics",
                 "Direct 1-to-1 founder contact",
                 "€50/month ongoing support, updates & changes"
               ],
@@ -204,11 +204,11 @@ export default function HomePage() {
               name: "Starter",
               price: "€499",
               period: "one-time build + €50/month plan",
-              description: "A focused single-page website to present your business clearly online.",
+              description: "A focused single-page website to present your work clearly online.",
               features: [
                 "1-page landing site",
                 "Mobile responsive layout",
-                "Local SEO basics",
+                "On-page SEO basics",
                 "€50/month ongoing support, updates & changes"
               ],
               cta: {
@@ -220,9 +220,9 @@ export default function HomePage() {
               name: "Pro",
               price: "€999",
               period: "one-time build + €50/month plan",
-              description: "A full site with custom branding for growing firms.",
+              description: "A full site with custom branding ready to grow with you.",
               features: [
-                "5-page business site",
+                "5-page custom website",
                 "Custom logo and branding",
                 "On-page SEO setup",
                 "€50/month ongoing support, updates & changes"
@@ -236,7 +236,7 @@ export default function HomePage() {
               name: "Scale",
               price: "€1,499",
               period: "one-time build + €50/month plan",
-              description: "A larger website built for businesses serving wider areas.",
+              description: "A larger custom website built for bigger ambitions.",
               features: [
                 "Up to 10 custom pages",
                 "Full brand identity kit",
@@ -256,7 +256,7 @@ export default function HomePage() {
         <ContactVisitSlab
           title="Start"
           serifTitle="Your project"
-          description="Send a quick message about your business — or claim one of the first 2 client spots at €200 plus €50/month."
+          description="Send a quick message about your project — or claim one of the first 2 client spots at €200 plus €50/month."
           openTitle="Direct reply"
           findLabel="Location"
           callLabel="Call"
