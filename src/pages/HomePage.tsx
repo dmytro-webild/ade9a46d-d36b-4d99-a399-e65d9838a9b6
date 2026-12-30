@@ -19,7 +19,7 @@ const PREVIEW_WEBSITES: PreviewSiteItem[] = [
     tierLabel: "Starter concept · €499",
     description: "High-energy single-page site designed to turn visitors into booked training sessions fast.",
     mockHandle: "northline-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg?_wi=1",
     imageAlt: "Abstract blue digital light streaks across a dark metallic background",
     accentColor: "#3b8cff",
     bgTone: "#0d0f14",
@@ -46,7 +46,7 @@ const PREVIEW_WEBSITES: PreviewSiteItem[] = [
     tierLabel: "Pro concept · €999",
     description: "Warm editorial multi-page store showcase highlighting single-origin roasts and subscriptions.",
     mockHandle: "harbour-roast-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg?_wi=1",
     imageAlt: "Person working remotely on a laptop in a bright room",
     accentColor: "#d99b52",
     bgTone: "#14110f",
@@ -73,7 +73,7 @@ const PREVIEW_WEBSITES: PreviewSiteItem[] = [
     tierLabel: "Pro concept · €999",
     description: "Calm, portfolio-led site engineered to let architectural photography breathe across every screen.",
     mockHandle: "solis-studio-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg?_wi=1",
     imageAlt: "Business owner seated in a minimalist studio setting",
     accentColor: "#684d27",
     bgTone: "#f4f2ee",
@@ -100,7 +100,7 @@ const PREVIEW_WEBSITES: PreviewSiteItem[] = [
     tierLabel: "Founding Offer concept · €200",
     description: "Clean, reassuring clinic site built for fast mobile loading and frictionless appointment requests.",
     mockHandle: "kestrel-physio-concept",
-    imageSrc: "https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg?_wi=1",
     imageAlt: "Clean modern sports physiotherapy treatment room with natural light",
     accentColor: "#2bb5a0",
     bgTone: "#0f1517",
@@ -202,7 +202,7 @@ export default function HomePage() {
             text: "Read my story",
             href: "#about"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg?_wi=2"
           imageAlt="Abstract blue digital light streaks across a dark metallic background"
           marquee={[
             "For others, a site is an expense",
@@ -299,7 +299,7 @@ export default function HomePage() {
               serif: "True",
               title: "Speed",
               description: "Built to load quickly across phones, tablets, and desktop screens.",
-              imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg?_wi=2",
               imageAlt: "Person working remotely on a laptop in a bright room",
               href: "#pricing-silver-tiers",
               linkText: "See packages"
@@ -308,7 +308,7 @@ export default function HomePage() {
               serif: "Clean",
               title: "Design",
               description: "Custom, mobile-friendly design focused on making it easy for visitors to get in touch.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg?_wi=2",
               imageAlt: "Business owner seated in a minimalist studio setting",
               href: "#contact-visit-slab",
               linkText: "Send inquiry"
@@ -448,7 +448,7 @@ export default function HomePage() {
           sentText="Thanks, I will reply soon"
           sendingText="Sending..."
           errorText="Not sent, please try again"
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg?_wi=2"
           address=""
           phone=""
           email="galacticwebdevelopment@gmail.com"
