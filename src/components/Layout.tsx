@@ -55,6 +55,10 @@ function LayoutShell() {
               href: "/#services",
             },
             {
+              name: "Previews",
+              href: "/#previews",
+            },
+            {
               name: "Process",
               href: "/#process-two-voice-steps",
             },
@@ -114,6 +118,10 @@ function LayoutShell() {
             {
               label: "Services",
               href: "/#services",
+            },
+            {
+              label: "Previews",
+              href: "/#previews",
             },
             {
               label: "Pricing",
