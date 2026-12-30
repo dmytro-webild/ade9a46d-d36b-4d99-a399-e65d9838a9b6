@@ -38,7 +38,7 @@ const AboutTwoVoiceStatement = ({
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: kit.base, ease: kit.ease }}
-            className="mb-[clamp(1rem,2vw,1.5rem)] font-serif text-[length:var(--text-h3)] italic leading-none opacity-80"
+            className="mb-[clamp(1rem,2vw,1.5rem)] font-serif text-[length:var(--text-h3)] italic leading-none text-accent"
           >
             {monogram}
           </motion.p>
@@ -54,7 +54,7 @@ const AboutTwoVoiceStatement = ({
             return (
               <div key={i} aria-hidden="true" className="max-w-full">
                 <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={i * 0.035} className="max-w-full" contentClassName={i < words.length - 1 ? "block pb-[0.08em] pr-[0.25em]" : "block pb-[0.08em]"}>
-                  <div className={serif ? "font-serif font-normal tracking-[-0.01em] opacity-85 [font-stretch:100%]" : undefined}>{word}</div>
+                  <div className={serif ? "font-serif font-normal tracking-[-0.01em] text-accent [font-stretch:100%]" : undefined}>{word}</div>
                 </ColorBlockReveal>
               </div>
             );

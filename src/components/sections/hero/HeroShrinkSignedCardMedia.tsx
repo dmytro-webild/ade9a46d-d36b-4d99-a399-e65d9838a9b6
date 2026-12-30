@@ -179,7 +179,10 @@ const HeroShrinkSignedCardMedia = ({
             <div className="min-w-0 lg:max-w-[62%]">
               {eyebrow && (
                 <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.1} inViewMargin="0px" className="mb-[clamp(0.75rem,1.5vw,1.25rem)] w-fit max-w-full">
-                  <p data-hero-ink="" className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-white/85">{eyebrow}</p>
+                  <p data-hero-ink="" className="flex items-center gap-2.5 text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-white/90">
+                    <span aria-hidden="true" className="inline-block h-[0.45rem] w-[0.45rem] shrink-0 rounded-full bg-accent shadow-[0_0_0.65rem_var(--accent)]" />
+                    <span>{eyebrow}</span>
+                  </p>
                 </ColorBlockReveal>
               )}
               {title && (

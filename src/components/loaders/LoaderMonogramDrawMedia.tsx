@@ -77,7 +77,7 @@ const LoaderMonogramDrawMedia = ({ label = "Loading", onComplete }: LoaderMonogr
       transition={{ duration: FADE, delay: fadeDelay ?? 0, ease: "easeOut" }}
       className="pointer-events-none fixed inset-0 z-[100000] flex items-center justify-center bg-background text-foreground"
     >
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(40%_35%_at_50%_50%,color-mix(in_srgb,var(--accent)_8%,transparent),transparent_75%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(45%_40%_at_50%_50%,color-mix(in_srgb,var(--accent)_18%,transparent),transparent_75%)]" />
       <svg ref={mark} aria-hidden="true" viewBox={initials.strokes.length ? initials.viewBox : "0 0 100 100"} fill="none" className="relative h-[clamp(4rem,3rem+4vw,6.5rem)] w-auto overflow-visible">
         {initials.strokes.map(({ d, x }, i) => (
           <motion.path

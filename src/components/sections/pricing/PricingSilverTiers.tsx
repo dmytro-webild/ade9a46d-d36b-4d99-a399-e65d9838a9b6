@@ -50,7 +50,7 @@ const PricingSilverTiers = ({ heavyTitle = "Choose", serifTitle = "Your plan", d
     <section aria-label={ariaLabel ?? [heavyTitle, serifTitle].filter(Boolean).join(" ")} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
       <div className="mx-auto w-[var(--container)]">
         <div className="mb-[clamp(2rem,5vw,4rem)] flex flex-col gap-[clamp(1rem,2vw,1.5rem)] lg:flex-row lg:items-end lg:justify-between">
-          <JetexTitle heavy={heavyTitle} serif={serifTitle} />
+          <JetexTitle heavy={heavyTitle} serif={serifTitle} serifClassName="text-accent" />
           {description && <p className="max-w-[24rem] text-pretty text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">{description}</p>}
         </div>
         <ul className={cn("grid gap-[var(--gap)]", columns(list.length))}>
@@ -62,7 +62,10 @@ const PricingSilverTiers = ({ heavyTitle = "Choose", serifTitle = "Your plan", d
                 colorClassName="bg-current"
                 delay={index * 0.1}
                 className="h-full rounded-[var(--radius-card)]"
-                contentClassName="kit-card flex h-full flex-col gap-[clamp(1.25rem,2vw,1.75rem)] overflow-hidden p-[clamp(1.25rem,2.5vw,2.25rem)] [container-type:inline-size]"
+                contentClassName={cn(
+                  "kit-card flex h-full flex-col gap-[clamp(1.25rem,2vw,1.75rem)] overflow-hidden p-[clamp(1.25rem,2.5vw,2.25rem)] [container-type:inline-size]",
+                  tier.featured && "shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_55%,transparent),0_1.5rem_3rem_-1.5rem_color-mix(in_srgb,var(--accent)_32%,transparent)]",
+                )}
               >
               <motion.div
                 aria-hidden="true"
@@ -70,11 +73,15 @@ const PricingSilverTiers = ({ heavyTitle = "Choose", serifTitle = "Your plan", d
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: kit.slow, ease: kit.easeInOut, delay: index * 0.1 }}
-                className={cn("absolute inset-x-0 top-0 origin-left bg-current", tier.featured ? "h-[2px] opacity-90" : "h-px opacity-25")}
+                className={cn("absolute inset-x-0 top-0 origin-left", tier.featured ? "h-[3px] bg-accent opacity-100" : "h-px bg-current opacity-25")}
               />
               <div className="flex items-center justify-between gap-3">
                 <p className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] opacity-85">{tier.name}</p>
-                {tier.badge && <p className="font-serif text-[length:var(--text-body)] italic leading-none text-accent">{tier.badge}</p>}
+                {tier.badge && (
+                  <p className="shrink-0 rounded-full border border-accent/35 bg-accent/15 px-2.5 py-1 text-[length:var(--text-label)] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-accent">
+                    {tier.badge}
+                  </p>
+                )}
               </div>
               <div className="flex flex-col gap-2">
                 <JetexTitle as="p" heavy={tier.price} delay={0.15 + index * 0.1} className="whitespace-nowrap text-[length:min(clamp(2.25rem,1.6rem+2.2vw,4rem),22cqi)] font-extrabold uppercase tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-stretch:78%]" />
