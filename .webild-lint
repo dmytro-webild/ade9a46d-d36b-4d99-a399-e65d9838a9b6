@@ -1,0 +1,12 @@
+src/components/Layout.tsx
+src/components/SiteLogo.tsx
+src/components/navbars/NavbarMonogramSilverMedia.tsx
+src/components/sections/about/AboutTwoVoiceStatement.tsx
+src/components/sections/contact/ContactVisitSlab.tsx
+src/components/sections/features/ProcessTwoVoiceSteps.tsx
+src/components/sections/features/ServicesSplitCoverSlide.tsx
+src/components/sections/footer/FooterTabPanel.tsx
+src/components/sections/hero/HeroShrinkSignedCardMedia.tsx
+src/components/sections/pricing/PricingSilverTiers.tsx
+src/components/sections/testimonial/TestimonialFanStack.tsx
+src/pages/HomePage.tsx
