@@ -22,18 +22,18 @@ const sections: LegalSectionItem[] = [
   },
   {
     id: "services-and-packages",
-    heading: "Services, Founding Offer & €50/month plan",
+    heading: "Services, Founding Offer & monthly support plans",
     content: (
       <>
         <p>
-          Galactic Web Development provides custom website design, front-end build, launch setup, and ongoing updates/support. Every website package includes a <strong>€50/month ongoing support plan</strong> covering reasonable routine content edits, minor layout adjustments, and ongoing care as agreed in your project scope.
+          Galactic Web Development provides custom website design, front-end build, launch setup, and ongoing updates/support. Every website package includes a <strong>monthly ongoing support plan</strong> covering reasonable routine content edits, minor layout adjustments, and ongoing care as agreed in your project scope (<strong>€50/month</strong> for Founding Offer and Starter, <strong>€100/month</strong> for Pro, and <strong>€200/month</strong> for Scale).
         </p>
         <ul>
           <li>
             <strong>Founding Offer:</strong> available strictly to the first 2 paying clients at a <strong>€200 one-time build fee plus the €50/month ongoing support plan</strong>. Availability is confirmed only once accepted in writing.
           </li>
           <li>
-            <strong>Other packages:</strong> prices listed on this site for Starter, Pro, and Scale packages are indicative guides until confirmed in a tailored written quote.
+            <strong>Other packages:</strong> prices listed on this site for Starter (€499 + €50/month), Pro (€999 + €100/month), and Scale (€1,499 + €200/month) packages are indicative guides until confirmed in a tailored written quote.
           </li>
           <li>
             <strong>Exclusions unless quoted separately:</strong> domain registration fees, paid hosting upgrades, paid third-party plugins or stock media licences, custom photography, copywriting, e-commerce transaction fees, and legal drafting.
@@ -68,7 +68,7 @@ const sections: LegalSectionItem[] = [
           All prices shown on this website are stated in <strong>Euro (€)</strong>. Unless stated otherwise on your invoice, prices reflect the total fee charged by Galactic Web Development (VAT status is confirmed on each invoice if applicable).
         </p>
         <p>
-          Payment schedules for one-time builds (such as deposits or milestone instalments) and billing dates for the €50/month support plan are confirmed in writing before work begins. Late or missed monthly payments may pause non-urgent updates or managed services until the balance is settled.
+          Payment schedules for one-time builds (such as deposits or milestone instalments) and billing dates for your monthly support plan are confirmed in writing before work begins. Late or missed monthly payments may pause non-urgent updates or managed services until the balance is settled.
         </p>
         <p>
           For cancellations and refunds, please read our{" "}
@@ -121,7 +121,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          Either party may end an ongoing €50/month support plan by emailing{" "}
+          Either party may end an ongoing monthly support plan by emailing{" "}
           <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>{" "}
           with at least 14 days&apos; notice before the next billing date. Project cancellation terms and consumer cooling-off rights are explained in our{" "}
           <Link to="/refund-policy">Refund Policy</Link>.
@@ -139,7 +139,7 @@ export default function TermsPage() {
     <LegalPageLayout
       titleHeavy="Terms &"
       titleSerif="conditions"
-      summary="The clear rules covering use of this website, project packages, the €50/month support plan, intellectual property, liability, and governing law."
+      summary="The clear rules covering use of this website, project packages, the monthly support plans, intellectual property, liability, and governing law."
       sections={sections}
       currentPath="/terms"
     />

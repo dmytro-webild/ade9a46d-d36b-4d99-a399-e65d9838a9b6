@@ -118,7 +118,7 @@ export default function HomePage() {
                 "Fast, mobile-first websites designed so visitors can quickly see what you offer and get in touch.",
                 "Athlete-level consistency: clear timelines, honest communication in plain English, and work delivered when promised.",
                 "Direct founder-to-client access — email me directly and you talk straight to the person building and updating your site.",
-                "Ongoing care built in: every package includes a €50/month plan covering updates, edits, and ongoing support as you grow."
+                "Ongoing care built in: every package includes a monthly plan from €50/month covering updates, edits, and ongoing support as you grow."
               ]
             }
           ]}
@@ -179,7 +179,7 @@ export default function HomePage() {
         <PricingSilverTiers
           heavyTitle="Clear pricing"
           serifTitle="by package"
-          description="Every package comes with a €50/month plan for ongoing support, updates, and changes. For my first 2 clients, I am building websites for €200 plus the €50/month plan."
+          description="Every package comes with a monthly plan for ongoing support, updates, and changes — €50/month for Founding Offer and Starter, €100/month for Pro, and €200/month for Scale. For my first 2 clients, I am building websites for €200 plus €50/month."
           items={[
             {
               name: "Founding Offer",
@@ -219,13 +219,13 @@ export default function HomePage() {
             {
               name: "Pro",
               price: "€999",
-              period: "one-time build + €50/month plan",
+              period: "one-time build + €100/month plan",
               description: "A full site with custom branding ready to grow with you.",
               features: [
                 "5-page custom website",
                 "Custom logo and branding",
                 "On-page SEO setup",
-                "€50/month ongoing support, updates & changes"
+                "€100/month ongoing support, updates & changes"
               ],
               cta: {
                 text: "Ask about Pro",
@@ -235,13 +235,13 @@ export default function HomePage() {
             {
               name: "Scale",
               price: "€1,499",
-              period: "one-time build + €50/month plan",
+              period: "one-time build + €200/month plan",
               description: "A larger custom website built for bigger ambitions.",
               features: [
                 "Up to 10 custom pages",
                 "Full brand identity kit",
                 "Performance and on-page SEO setup",
-                "€50/month ongoing support, updates & changes"
+                "€200/month ongoing support, updates & changes"
               ],
               cta: {
                 text: "Ask about Scale",
