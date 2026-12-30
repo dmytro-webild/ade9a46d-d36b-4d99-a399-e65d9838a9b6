@@ -179,7 +179,7 @@ const HeroShrinkSignedCardMedia = ({
             <div className="min-w-0 lg:max-w-[62%]">
               {eyebrow && (
                 <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.1} inViewMargin="0px" className="mb-[clamp(0.75rem,1.5vw,1.25rem)] w-fit max-w-full">
-                  <p data-hero-ink="" className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-white/70">{eyebrow}</p>
+                  <p data-hero-ink="" className="text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-white/85">{eyebrow}</p>
                 </ColorBlockReveal>
               )}
               {title && (
@@ -187,7 +187,7 @@ const HeroShrinkSignedCardMedia = ({
               )}
               {serifTitle && (
                 <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.4} inViewMargin="0px" className="mt-[clamp(0.5rem,1.2vw,1rem)] w-fit max-w-full pb-[0.1em]">
-                  <p data-hero-ink="" className="text-balance font-serif text-[length:var(--text-h3)] font-normal italic leading-[1.1] text-white/85">{serifTitle}</p>
+                  <p data-hero-ink="" className="text-balance font-serif text-[length:var(--text-h3)] font-normal italic leading-[1.1] text-white/95">{serifTitle}</p>
                 </ColorBlockReveal>
               )}
             </div>

@@ -113,7 +113,43 @@
 @layer base {
   * {
     border-color: var(--color-border);
-    outline-color: color-mix(in srgb, var(--color-ring) 30%, transparent);
+    outline-color: var(--color-ring);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  .bg-secondary :focus-visible {
+    outline-color: var(--secondary-foreground);
+  }
+
+  [data-section],
+  #main-content {
+    scroll-margin-top: 5rem;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100001;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-button);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-family: var(--font-label);
+    font-size: 0.875rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    transform: translateY(-200%);
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    transform: translateY(0);
   }
 
   ::selection {

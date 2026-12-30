@@ -1,4 +1,5 @@
-import { useId, useState, type CSSProperties } from "react";
+import { useId, useState, type CSSProperties, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -27,6 +28,8 @@ type ContactVisitSlabProps = VisitDetails & {
   dayLabel?: string;
   timeLabel?: string;
   messageLabel?: string;
+  dataNote?: string;
+  consentErrorText?: string;
   submitText?: string;
   sentText?: string;
   sendingText?: string;
@@ -36,6 +39,12 @@ type ContactVisitSlabProps = VisitDetails & {
 };
 
 const WAY_COLUMNS = ["", "", "lg:grid-cols-2", "lg:grid-cols-3"];
+
+type FormFieldKey = "name" | "email" | "day" | "time" | "message" | "consent";
+type FormErrors = Partial<Record<FormFieldKey, string>>;
+
+const FIELD_ORDER: FormFieldKey[] = ["name", "email", "day", "time", "message", "consent"];
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const ContactVisitSlab = ({
   title = "Speak",
@@ -57,6 +66,8 @@ const ContactVisitSlab = ({
   dayLabel = "Day",
   timeLabel = "Time",
   messageLabel = "Message",
+  dataNote = "Only the details needed to reply to your inquiry are collected — no marketing lists.",
+  consentErrorText = "Please confirm that you agree to us using your details to reply to your inquiry.",
   submitText = "Send enquiry",
   sentText = "Thank you, we will reply soon",
   sendingText = "Sending...",
@@ -69,6 +80,9 @@ const ContactVisitSlab = ({
   const form = useSiteForm();
   const uid = useId();
   const [minDay] = useState(todayKey);
+  const [consentChecked, setConsentChecked] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<FormErrors>({});
+
   const rows = filledHours(hours);
   const ways = [
     { label: findLabel, value: address, href: directionsHref(address), external: true },
@@ -77,6 +91,66 @@ const ContactVisitSlab = ({
   ].filter((way) => way.value.trim());
   const slab = rows.length > 0 || ways.length > 0;
   const longest = Math.max(4, ...`${title} ${serifTitle}`.split(/\s+/).map((word) => word.length));
+
+  const clearFieldError = (field: FormFieldKey) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const data = new FormData(event.currentTarget);
+    const getValue = (key: string) => {
+      const value = data.get(key);
+      return typeof value === "string" ? value.trim() : "";
+    };
+
+    const errors: FormErrors = {};
+    if (!getValue("name")) {
+      errors.name = "Please enter your name.";
+    }
+
+    const emailValue = getValue("email");
+    if (!emailValue) {
+      errors.email = "Please enter your email address.";
+    } else if (!EMAIL_PATTERN.test(emailValue)) {
+      errors.email = "Please enter a valid email address.";
+    }
+
+    if (askTime) {
+      const dayValue = getValue("day");
+      if (!dayValue) {
+        errors.day = "Please choose a day.";
+      } else if (minDay && dayValue < minDay) {
+        errors.day = "Please choose today or a future day.";
+      }
+      if (!getValue("time")) {
+        errors.time = "Please choose a time.";
+      }
+    } else if (!getValue("message")) {
+      errors.message = "Please enter a message.";
+    }
+
+    if (!consentChecked) {
+      errors.consent = consentErrorText;
+    }
+
+    const firstInvalid = FIELD_ORDER.find((field) => Boolean(errors[field]));
+    if (firstInvalid) {
+      event.preventDefault();
+      setFieldErrors(errors);
+      document.getElementById(`${uid}-${firstInvalid}`)?.focus();
+      return;
+    }
+
+    setFieldErrors({});
+    form.onSubmit(event);
+  };
+
+  const errorTextClass = "text-[length:var(--text-small)] font-semibold text-[color-mix(in_srgb,var(--destructive)_58%,var(--secondary-foreground))]";
 
   return (
     <section
@@ -93,40 +167,202 @@ const ContactVisitSlab = ({
         <div className="grid grid-cols-1 gap-[clamp(2rem,5vw,4rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div style={{ "--fit": `${145 / longest}cqi` } as CSSProperties} className="flex w-full min-w-0 flex-col gap-[clamp(1rem,1.6vw,1.5rem)] [container-type:inline-size]">
             <JetexTitle heavy={title} serif={serifTitle} className="text-[length:min(var(--text-h1),var(--fit))]" />
-            {description && <p className="max-w-[24rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.4] text-secondary-foreground/75">{description}</p>}
+            {description && <p className="max-w-[24rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.4] text-secondary-foreground/85">{description}</p>}
+            {dataNote && <p className="max-w-[24rem] text-pretty text-[length:var(--text-small)] leading-[1.5] text-secondary-foreground/75">{dataNote}</p>}
           </div>
-          <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.1} className="min-w-0 self-start rounded-[var(--radius-card)]" contentClassName="rounded-[var(--radius-card)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_18%,transparent)]">
-            <form onSubmit={form.onSubmit} className="grid grid-cols-1 gap-x-[clamp(1.25rem,2.4vw,2rem)] gap-y-[clamp(1.25rem,2.2vw,1.75rem)] p-[clamp(1.25rem,3vw,2.5rem)] sm:grid-cols-2">
+          <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.1} className="min-w-0 self-start rounded-[var(--radius-card)]" contentClassName="rounded-[var(--radius-card)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,currentColor_22%,transparent)]">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              aria-describedby={dataNote ? `${uid}-note` : undefined}
+              className="grid grid-cols-1 gap-x-[clamp(1.25rem,2.4vw,2rem)] gap-y-[clamp(1.25rem,2.2vw,1.75rem)] p-[clamp(1.25rem,3vw,2.5rem)] sm:grid-cols-2"
+            >
               {form.honeypot}
+              {dataNote && (
+                <p id={`${uid}-note`} className="sr-only">
+                  {dataNote}
+                </p>
+              )}
               <div className="flex min-w-0 flex-col gap-1">
-                <label htmlFor={`${uid}-name`} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{nameLabel}</label>
-                <input id={`${uid}-name`} name="name" required autoComplete="name" className="min-h-11 w-full min-w-0 border-0 border-b border-secondary-foreground/35 bg-transparent py-2 text-[length:var(--text-body-lg)] outline-none transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground" />
+                <label htmlFor={`${uid}-name`} className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-secondary-foreground/80">
+                  {nameLabel} <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id={`${uid}-name`}
+                  name="name"
+                  required
+                  aria-required="true"
+                  aria-invalid={Boolean(fieldErrors.name)}
+                  aria-describedby={fieldErrors.name ? `${uid}-name-error` : undefined}
+                  autoComplete="name"
+                  onChange={() => clearFieldError("name")}
+                  className="min-h-11 w-full min-w-0 border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                />
+                {fieldErrors.name && (
+                  <p id={`${uid}-name-error`} role="alert" className={errorTextClass}>
+                    {fieldErrors.name}
+                  </p>
+                )}
               </div>
               <div className="flex min-w-0 flex-col gap-1">
-                <label htmlFor={`${uid}-email`} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{emailLabel}</label>
-                <input id={`${uid}-email`} name="email" type="email" required autoComplete="email" className="min-h-11 w-full min-w-0 border-0 border-b border-secondary-foreground/35 bg-transparent py-2 text-[length:var(--text-body-lg)] outline-none transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground" />
+                <label htmlFor={`${uid}-email`} className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-secondary-foreground/80">
+                  {emailLabel} <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id={`${uid}-email`}
+                  name="email"
+                  type="email"
+                  required
+                  aria-required="true"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  aria-describedby={fieldErrors.email ? `${uid}-email-error` : undefined}
+                  autoComplete="email"
+                  onChange={() => clearFieldError("email")}
+                  className="min-h-11 w-full min-w-0 border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                />
+                {fieldErrors.email && (
+                  <p id={`${uid}-email-error`} role="alert" className={errorTextClass}>
+                    {fieldErrors.email}
+                  </p>
+                )}
               </div>
               {askTime && (
                 <>
                   <div className="flex min-w-0 flex-col gap-1">
-                    <label htmlFor={`${uid}-day`} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{dayLabel}</label>
-                    <input id={`${uid}-day`} name="day" type="date" min={minDay} required className="min-h-11 w-full min-w-0 appearance-none rounded-none border-0 border-b border-secondary-foreground/35 bg-transparent py-2 text-[length:var(--text-body-lg)] outline-none transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground" />
+                    <label htmlFor={`${uid}-day`} className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-secondary-foreground/80">
+                      {dayLabel} <span aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id={`${uid}-day`}
+                      name="day"
+                      type="date"
+                      min={minDay}
+                      required
+                      aria-required="true"
+                      aria-invalid={Boolean(fieldErrors.day)}
+                      aria-describedby={fieldErrors.day ? `${uid}-day-error` : undefined}
+                      onChange={() => clearFieldError("day")}
+                      className="min-h-11 w-full min-w-0 appearance-none rounded-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                    />
+                    {fieldErrors.day && (
+                      <p id={`${uid}-day-error`} role="alert" className={errorTextClass}>
+                        {fieldErrors.day}
+                      </p>
+                    )}
                   </div>
                   <div className="flex min-w-0 flex-col gap-1">
-                    <label htmlFor={`${uid}-time`} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{timeLabel}</label>
-                    <input id={`${uid}-time`} name="time" type="time" required className="min-h-11 w-full min-w-0 appearance-none rounded-none border-0 border-b border-secondary-foreground/35 bg-transparent py-2 text-[length:var(--text-body-lg)] outline-none transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground" />
+                    <label htmlFor={`${uid}-time`} className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-secondary-foreground/80">
+                      {timeLabel} <span aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id={`${uid}-time`}
+                      name="time"
+                      type="time"
+                      required
+                      aria-required="true"
+                      aria-invalid={Boolean(fieldErrors.time)}
+                      aria-describedby={fieldErrors.time ? `${uid}-time-error` : undefined}
+                      onChange={() => clearFieldError("time")}
+                      className="min-h-11 w-full min-w-0 appearance-none rounded-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                    />
+                    {fieldErrors.time && (
+                      <p id={`${uid}-time-error`} role="alert" className={errorTextClass}>
+                        {fieldErrors.time}
+                      </p>
+                    )}
                   </div>
                 </>
               )}
               <div className="flex min-w-0 flex-col gap-1 sm:col-span-2">
-                <label htmlFor={`${uid}-message`} className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-secondary-foreground/75">{messageLabel}</label>
-                <textarea id={`${uid}-message`} name="message" required={!askTime} rows={askTime ? 2 : 3} className="w-full min-w-0 resize-none border-0 border-b border-secondary-foreground/35 bg-transparent py-2 text-[length:var(--text-body-lg)] leading-[1.45] outline-none transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground" />
+                <label htmlFor={`${uid}-message`} className="text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-secondary-foreground/80">
+                  {messageLabel} {!askTime && <span aria-hidden="true">*</span>}
+                </label>
+                <textarea
+                  id={`${uid}-message`}
+                  name="message"
+                  required={!askTime}
+                  aria-required={!askTime}
+                  aria-invalid={Boolean(fieldErrors.message)}
+                  aria-describedby={fieldErrors.message ? `${uid}-message-error` : undefined}
+                  onChange={() => clearFieldError("message")}
+                  rows={askTime ? 2 : 3}
+                  className="w-full min-w-0 resize-none border-0 border-b border-secondary-foreground/45 bg-transparent py-2 text-[length:var(--text-body-lg)] leading-[1.45] transition-colors duration-[var(--dur-fast)] focus:border-secondary-foreground"
+                />
+                {fieldErrors.message && (
+                  <p id={`${uid}-message-error`} role="alert" className={errorTextClass}>
+                    {fieldErrors.message}
+                  </p>
+                )}
               </div>
-              <div className="pt-1 sm:col-span-2">
-                <button type="submit" disabled={form.sent || form.sending} className="btn-primary min-h-12 w-full max-w-full whitespace-normal disabled:cursor-default sm:w-auto">
-                  <p className="btn-label">{form.sent ? sentText : form.sending ? sendingText : form.failed ? errorText : submitText}</p>
+
+              <div className="flex flex-col gap-2 sm:col-span-2">
+                <div className="flex min-h-11 items-start gap-3">
+                  <input
+                    id={`${uid}-consent`}
+                    name="consent"
+                    type="checkbox"
+                    value="agreed"
+                    checked={consentChecked}
+                    onChange={(e) => {
+                      setConsentChecked(e.target.checked);
+                      if (e.target.checked) clearFieldError("consent");
+                    }}
+                    required
+                    aria-required="true"
+                    aria-invalid={Boolean(fieldErrors.consent)}
+                    aria-describedby={fieldErrors.consent ? `${uid}-consent-error` : undefined}
+                    className="mt-0.5 size-5 shrink-0 cursor-pointer accent-[var(--secondary-foreground)]"
+                  />
+                  <label
+                    htmlFor={`${uid}-consent`}
+                    className="cursor-pointer text-pretty text-[length:var(--text-small)] leading-[1.5] text-secondary-foreground/90"
+                  >
+                    I agree to Galactic Web Development using my name, email, and message to reply to this inquiry, as described in the{" "}
+                    <Link to="/privacy-policy" className="font-semibold underline underline-offset-4 hover:opacity-75">
+                      Privacy Policy
+                    </Link>
+                    . <span aria-hidden="true">*</span>
+                  </label>
+                </div>
+                {fieldErrors.consent && (
+                  <p
+                    id={`${uid}-consent-error`}
+                    role="alert"
+                    className={errorTextClass}
+                  >
+                    {fieldErrors.consent}
+                  </p>
+                )}
+              </div>
+
+              <div className="flex flex-col gap-3 pt-1 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="submit"
+                  disabled={form.sent || form.sending}
+                  className="btn-primary min-h-12 w-full max-w-full whitespace-normal disabled:cursor-default sm:w-auto"
+                >
+                  <span className="btn-label">
+                    {form.sent ? sentText : form.sending ? sendingText : form.failed ? errorText : submitText}
+                  </span>
                 </button>
-                <p role="status" className="sr-only">{form.sent ? sentText : form.failed ? errorText : ""}</p>
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={cn(
+                    "text-[length:var(--text-small)] font-medium",
+                    form.failed
+                      ? "text-[color-mix(in_srgb,var(--destructive)_58%,var(--secondary-foreground))]"
+                      : "text-secondary-foreground/80",
+                  )}
+                >
+                  {form.sent
+                    ? sentText
+                    : form.sending
+                      ? sendingText
+                      : form.failed
+                        ? form.error || errorText
+                        : "Required fields are marked *"}
+                </p>
               </div>
             </form>
           </ColorBlockReveal>
@@ -174,8 +410,8 @@ const ContactVisitSlab = ({
               <ul className={cn("grid grid-cols-1 px-[clamp(1.25rem,3.5vw,3.25rem)] lg:px-0", WAY_COLUMNS[ways.length], rows.length > 0 || imageSrc ? "border-t border-deep-foreground/20" : "pt-[clamp(2.5rem,4vw,3.5rem)]")}>
                 {ways.map((way) => (
                   <li key={way.href} className="min-w-0 border-b border-deep-foreground/20 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0">
-                    <a href={way.href} target={way.external ? "_blank" : undefined} rel={way.external ? "noopener noreferrer" : undefined} className="flex h-full flex-col gap-2 py-[clamp(1.25rem,2.4vw,2rem)] transition-opacity duration-[var(--dur-fast)] hover:opacity-70 lg:px-[clamp(1.25rem,3.5vw,3.25rem)]">
-                      <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-deep-foreground/70">{way.label}</p>
+                    <a href={way.href} target={way.external ? "_blank" : undefined} rel={way.external ? "noopener noreferrer" : undefined} className="flex h-full flex-col gap-2 py-[clamp(1.25rem,2.4vw,2rem)] transition-opacity duration-[var(--dur-fast)] hover:opacity-75 lg:px-[clamp(1.25rem,3.5vw,3.25rem)]">
+                      <p className="text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-deep-foreground/75">{way.label}</p>
                       <p className="text-pretty font-serif text-[length:calc(var(--text-h3)*0.75)] font-normal leading-[1.2] [overflow-wrap:anywhere]">{way.value}</p>
                     </a>
                   </li>
