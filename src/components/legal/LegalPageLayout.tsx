@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import JetexTitle from "@/components/kit/JetexTitle";
-import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
 
 export type LegalSectionItem = {
   id: string;
@@ -38,9 +37,7 @@ export default function LegalPageLayout({
   currentPath,
 }: LegalPageLayoutProps) {
   return (
-    <div className="relative bg-background text-foreground">
-      <ContourLinesBackground className="text-foreground/8" />
-
+    <div className="relative text-foreground">
       <article className="relative mx-auto w-[var(--container)] pb-[var(--section-space)] pt-[clamp(6.5rem,11vw,9rem)]">
         <header className="flex flex-col gap-6 border-b border-border pb-[clamp(2rem,4vw,3.5rem)]">
           <Link
