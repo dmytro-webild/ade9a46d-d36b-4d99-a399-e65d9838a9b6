@@ -67,7 +67,7 @@ export default function LegalPageLayout({
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
             <span>Last updated: {lastUpdated}</span>
-            <span>Galactic Web Development · Gradie Luhuta</span>
+            <span>Gradie Luhuta · Gradie Luhuta</span>
             <a
               href="mailto:galacticwebdevelopment@gmail.com"
               className="underline underline-offset-4 transition-colors hover:text-foreground"

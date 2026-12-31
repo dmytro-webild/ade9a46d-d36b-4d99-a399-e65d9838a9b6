@@ -13,7 +13,7 @@ const sections: LegalSectionItem[] = [
               Trading name
             </dt>
             <dd className="text-[length:var(--text-body)] font-semibold text-foreground">
-              Galactic Web Development
+              Gradie Luhuta
             </dd>
           </div>
           <div className="flex flex-col gap-1">
@@ -61,11 +61,11 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          Copyright in every photograph, graphic, video, and logo displayed on this website belongs either to Galactic Web Development or to its respective third-party creator/licensor. Nothing on this site may be downloaded, copied, or redistributed without the copyright holder&apos;s permission.
+          {"Copyright in every photograph, graphic, video, and logo displayed on this website belongs either to Gradie Luhuta or to its respective third-party creator/licensor. Nothing on this site may be downloaded, copied, or redistributed without the copyright holder's permission."}
         </p>
         <ul>
           <li>
-            <strong>Brand logo &amp; intro video:</strong> generated specifically for Galactic Web Development (&copy; 2026 Galactic Web Development).
+            <strong>Brand logo &amp; intro video:</strong> generated specifically for Gradie Luhuta (© 2026 Gradie Luhuta).
           </li>
           <li>
             <strong>Stock photography:</strong> the hero fallback graphic, services images, services cover photo, contact section photo, and footer portrait are third-party stock images hosted via <code>img.b2bpic.net</code>. Copyright remains with the respective photographers and stock licensors.
@@ -85,7 +85,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          Galactic Web Development operates from Ireland and works with clients worldwide. Relevant frameworks include:
+          Gradie Luhuta operates from Ireland and works with clients worldwide. Relevant frameworks include:
         </p>
         <ul>
           <li>
