@@ -3,7 +3,7 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
-import GradientWaveText from "@/components/showcase/GradientWaveText";
+import { GradientWaveGroup } from "@/components/showcase/GradientWaveText";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
 
@@ -95,22 +95,24 @@ const AboutFounderStory = ({
       className={cn("relative pb-[var(--section-space)] text-foreground", className)}
     >
       <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(3rem,6vw,5.5rem)]">
-        <div className="grid grid-cols-1 gap-[clamp(2rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start">
+        <GradientWaveGroup
+          waveColor="var(--accent)"
+          startOpacity={0.42}
+          start="top 86%"
+          end="bottom 62%"
+          waveWidth={0.14}
+          scrub={0.12}
+          waveBy="reading"
+          className="grid grid-cols-1 gap-[clamp(2rem,5vw,4.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start"
+        >
           <div className="flex min-w-0 flex-col gap-[clamp(1.25rem,2.5vw,2rem)]">
             {label && (
               <p className="text-[length:var(--text-label)] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-accent">
                 {label}
               </p>
             )}
-            <GradientWaveText
-              as="h2"
-              text={[titleHeavy, titleSerif].filter(Boolean).join(" ")}
-              waveColor="var(--accent)"
-              startOpacity={0.22}
-              start="top 84%"
-              end="top 22%"
-              waveDuration={0.95}
-              scrub={0.85}
+            <h2
+              data-wave-item
               className="block text-left text-[length:var(--text-h1)] leading-[0.9] [overflow-wrap:anywhere]"
             >
               {titleHeavy && <span className="block pb-[0.06em]">{titleHeavy}</span>}
@@ -120,7 +122,7 @@ const AboutFounderStory = ({
                   {titleSerif}
                 </span>
               )}
-            </GradientWaveText>
+            </h2>
             {facts.length > 0 && (
               <dl className="mt-2 grid grid-cols-1 gap-4 border-t border-foreground/15 pt-5 sm:grid-cols-2 lg:grid-cols-1">
                 {facts.map((fact) => (
@@ -139,23 +141,18 @@ const AboutFounderStory = ({
 
           <div className="flex min-w-0 flex-col gap-[clamp(1.15rem,2vw,1.6rem)]">
             {paragraphs.map((paragraph, i) => (
-              <GradientWaveText
+              <p
                 key={paragraph.slice(0, 32)}
-                as="p"
-                text={paragraph}
-                waveColor="var(--accent)"
-                startOpacity={0.24}
-                start={i === 0 ? "top 82%" : "top 84%"}
-                end={i === 0 ? "bottom 32%" : "bottom 30%"}
-                waveDuration={0.95}
-                scrub={0.9}
+                data-wave-item
                 className={cn(
                   "text-pretty [overflow-wrap:anywhere]",
                   i === 0
                     ? "font-serif text-[length:clamp(1.35rem,1.1rem+0.9vw,1.85rem)] leading-[1.3] text-foreground"
                     : "text-[length:var(--text-body-lg)] leading-[1.6] text-foreground/80",
                 )}
-              />
+              >
+                {paragraph}
+              </p>
             ))}
 
             {(primaryButton || secondaryButton) && (
@@ -169,7 +166,7 @@ const AboutFounderStory = ({
               </div>
             )}
           </div>
-        </div>
+        </GradientWaveGroup>
 
         {photos.length > 0 && (
           <div className="grid grid-cols-1 gap-[clamp(1.5rem,3.5vw,2.75rem)] md:grid-cols-2 md:items-end">
@@ -180,7 +177,16 @@ const AboutFounderStory = ({
         )}
 
         {pillars.length > 0 && (
-          <div className="grid grid-cols-1 gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-2">
+          <GradientWaveGroup
+            waveColor="var(--accent)"
+            startOpacity={0.42}
+            start="top 86%"
+            end="center 48%"
+            waveWidth={0.2}
+            scrub={0.12}
+            waveBy="vertical"
+            className="grid grid-cols-1 gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-2"
+          >
             {pillars.map((pillar, index) => (
               <ColorBlockReveal
                 key={pillar.heavy}
@@ -192,15 +198,8 @@ const AboutFounderStory = ({
                 contentClassName="kit-card flex h-full flex-col gap-[clamp(1.25rem,2vw,1.75rem)] border-t-2 border-accent p-[clamp(1.5rem,3vw,2.5rem)]"
               >
                 <div className="flex flex-col gap-3">
-                  <GradientWaveText
-                    as="h3"
-                    text={[pillar.heavy, pillar.serif].filter(Boolean).join(" ")}
-                    waveColor="var(--accent)"
-                    startOpacity={0.22}
-                    start="top 82%"
-                    end="top 26%"
-                    waveDuration={0.9}
-                    scrub={0.85}
+                  <h3
+                    data-wave-item
                     className="block text-left text-[length:var(--text-h2)] leading-[0.9] [overflow-wrap:anywhere]"
                   >
                     {pillar.heavy && <span className="block pb-[0.06em]">{pillar.heavy}</span>}
@@ -210,18 +209,13 @@ const AboutFounderStory = ({
                         {pillar.serif}
                       </span>
                     )}
-                  </GradientWaveText>
-                  <GradientWaveText
-                    as="p"
-                    text={pillar.intro}
-                    waveColor="var(--accent)"
-                    startOpacity={0.24}
-                    start="top 84%"
-                    end="bottom 34%"
-                    waveDuration={0.9}
-                    scrub={0.9}
+                  </h3>
+                  <p
+                    data-wave-item
                     className="max-w-[34rem] text-pretty text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
-                  />
+                  >
+                    {pillar.intro}
+                  </p>
                 </div>
                 <ul className="mt-auto flex flex-col">
                   {pillar.points.map((point, pointIndex) => (
@@ -241,7 +235,7 @@ const AboutFounderStory = ({
                 </ul>
               </ColorBlockReveal>
             ))}
-          </div>
+          </GradientWaveGroup>
         )}
       </div>
     </section>
