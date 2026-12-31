@@ -6,6 +6,7 @@ import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoice
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import ContactVisitSlab from "@/components/sections/contact/ContactVisitSlab";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
+import NameWipeLoader from "@/components/showcase/NameWipeLoader";
 
 export default function HomePage() {
   return (
@@ -14,10 +15,14 @@ export default function HomePage() {
         className="text-foreground/8"
       />
 
+      <NameWipeLoader
+        name="Galactic Web Development"
+        logoSrc="https://storage.googleapis.com/webild/generated/logos/ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647805126.svg"
+      />
+
       <div id="hero" data-webild-section="HeroShrinkSignedCardMedia" data-webild-section-id="HeroShrinkSignedCardMedia-1" data-section="hero" data-scene>
         <HeroShrinkSignedCardMedia videoSrc="https://storage.googleapis.com/webild/users/user_3OCSAlBqy3cCfl5vY4cGF7exfmd/generated/videos/first-build-ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647811897.mp4"
-          introDelay={0}
-          logoSrc="https://storage.googleapis.com/webild/generated/logos/ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647805126.svg"
+          introDelay={2.6}
           eyebrow="Built for growing businesses"
           title="Galactic Web Development"
           serifTitle="Fast, custom websites"
