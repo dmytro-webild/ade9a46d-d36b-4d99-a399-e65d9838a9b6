@@ -78,8 +78,8 @@ const StoryPhotoFigure = ({ photo, delay = 0 }: { photo: StoryPhoto; delay?: num
 
 const AboutFounderStory = ({
   label = "My journey",
-  titleHeavy = "Track ambition,",
-  titleSerif = "self-funded.",
+  titleHeavy = "Built young,",
+  titleSerif = "built to last.",
   paragraphs = [],
   photos = [],
   pillars = [],

@@ -83,7 +83,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          <strong>This website:</strong> the Galactic Web Development logo, brand name, written story copy, custom code, and Gradie Luhuta&apos;s personal podium photographs may not be copied, scraped, or reused without written permission. Third-party stock photographs displayed on this site remain the copyright of their respective creators and licensors. See{" "}
+          <strong>This website:</strong> the Galactic Web Development logo, brand name, written copy, and custom code may not be copied, scraped, or reused without written permission. Third-party stock photographs displayed on this site remain the copyright of their respective creators and licensors. See{" "}
           <Link to="/legal-notice">Legal Notice &amp; Credits</Link> for full details.
         </p>
         <p>
