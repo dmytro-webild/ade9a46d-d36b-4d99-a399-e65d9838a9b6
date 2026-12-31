@@ -6,6 +6,9 @@ import ProcessTwoVoiceSteps from "@/components/sections/features/ProcessTwoVoice
 import PricingSilverTiers from "@/components/sections/pricing/PricingSilverTiers";
 import ContactVisitSlab from "@/components/sections/contact/ContactVisitSlab";
 import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
+import NameWipeLoader from "@/components/showcase/NameWipeLoader";
+import indoorPodiumPhoto from "@/assets/story-indoor-championships.png";
+import maryPetersPodiumPhoto from "@/assets/story-mary-peters-track.png";
 
 export default function HomePage() {
   return (
@@ -14,11 +17,15 @@ export default function HomePage() {
         className="text-foreground/8"
       />
 
+      <NameWipeLoader
+        name="Galactic Web Development"
+        logoSrc="https://storage.googleapis.com/webild/generated/logos/ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647805126.svg"
+      />
+
       <div id="hero" data-webild-section="HeroShrinkSignedCardMedia" data-webild-section-id="HeroShrinkSignedCardMedia-1" data-section="hero" data-scene>
         <HeroShrinkSignedCardMedia videoSrc="https://storage.googleapis.com/webild/users/user_3OCSAlBqy3cCfl5vY4cGF7exfmd/generated/videos/first-build-ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647811897.mp4"
-          introDelay={0}
-          logoSrc="https://storage.googleapis.com/webild/generated/logos/ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647805126.svg"
-          eyebrow="Built for growing businesses"
+          introDelay={2.6}
+          eyebrow="Built to go the distance"
           title="Galactic Web Development"
           serifTitle="Fast, custom websites"
           primaryButton={{
@@ -29,8 +36,8 @@ export default function HomePage() {
             text: "Read my story",
             href: "#about"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/smiling-woman-laptop-office_23-2147650835.jpg"
-          imageAlt="young entrepreneur working on laptop"
+          imageSrc="https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg"
+          imageAlt="Abstract blue digital light streaks across a dark metallic background"
           marquee={[
             "For others, a site is an expense",
             "For us, it is how you grow"
@@ -43,10 +50,10 @@ export default function HomePage() {
         <AboutTwoVoiceStatement
           monogram="GWD"
           label="Founder's story"
-          text="I am Gradie Luhuta, a 17-year-old entrepreneur building fast websites that help businesses grow."
+          text="I am Gradie Luhuta, a 17-year-old athlete building fast websites to fund my track dream."
           serifWords={[
-            "entrepreneur",
-            "grow"
+            "athlete",
+            "dream"
           ]}
         />
       </div>
@@ -54,18 +61,18 @@ export default function HomePage() {
       <div id="story" data-webild-section="AboutFounderStory" data-webild-section-id="AboutFounderStory-1" data-section="story">
         <AboutFounderStory
           label="Behind the business"
-          titleHeavy="Built young,"
-          titleSerif="built to last."
+          titleHeavy="Track ambition,"
+          titleSerif="self-funded."
           facts={[
             { label: "Age", value: "17 (turning 18 on Jan 30, 2027)" },
-            { label: "Role", value: "Founder & Web Developer" },
-            { label: "Base", value: "Ireland (working worldwide)" },
+            { label: "Club", value: "Finn Valley AC" },
+            { label: "Title", value: "Ulster Long Jump Champion" },
             { label: "Focus", value: "Custom sites, built for speed" }
           ]}
           paragraphs={[
-            "Building a real business from scratch at 17 means every project matters — there is no agency cushion, no outsourced hand-off, and no room for shortcuts. Results and reputation come first.",
-            "Right now I am 17 — turning 18 on January 30, 2027 — running Galactic Web Development independently from Ireland and working directly with business owners who want a sharper online presence. When you hire me, you are not paying for layers of account managers or bloated retainers. You work straight with the founder designing, coding, and looking after your site.",
-            "I started Galactic Web Development to turn technical skill and entrepreneurial drive into real value for clients. Every build is focused on speed, clear messaging, mobile-first design, and making it effortless for visitors to get in touch — with ongoing care built in so your site keeps working hard as your business grows."
+            "Competing at a serious level in track and field is far harder than most people realise — not because of the training, but because of the cost. Spikes, gear, travel, overnight trips to meets, entry fees, and recovery add up fast when you are chasing big marks.",
+            "Right now I am 17 — turning 18 on January 30, 2027 — training with Finn Valley AC as the current Ulster long jump champion. At this stage of athletics, you do not get handed a salary. If you want to keep progressing, travelling to stronger competitions, and showing up properly equipped, you have to find a way to back yourself.",
+            "That is why I built Galactic Web Development. Instead of waiting for funding to appear, I am putting the same focus and consistency I bring to the runway into building fast, clean websites — funding my sporting journey honestly through real work that helps clients show up sharply and reach people online."
           ]}
           primaryButton={{
             text: "Claim €200 founding offer",
@@ -75,25 +82,41 @@ export default function HomePage() {
             text: "Email me directly",
             href: "mailto:galacticwebdevelopment@gmail.com"
           }}
+          photos={[
+            {
+              src: indoorPodiumPhoto,
+              alt: "Gradie Luhuta in blue singlet number 506 standing on the second-place podium at an indoor athletics championship, other athletes and official blurred for privacy",
+              caption: "Indoor Championships — 2nd place (#506)",
+              detail: "Blue singlet · left podium",
+              aspectClassName: "aspect-[486/630]"
+            },
+            {
+              src: maryPetersPodiumPhoto,
+              alt: "Gradie Luhuta in blue singlet number 199 standing on the first-place podium at Mary Peters Track, other athletes and official blurred for privacy",
+              caption: "Mary Peters Track — 1st place (#199)",
+              detail: "Blue singlet · centre podium",
+              aspectClassName: "aspect-[1079/1334]"
+            }
+          ]}
           pillars={[
             {
-              heavy: "Why work with a",
-              serif: "young entrepreneur",
-              intro: "Choosing Galactic Web Development means partnering with a founder who treats your business like his own reputation depends on it — because it does.",
+              heavy: "Why back a",
+              serif: "young athlete",
+              intro: "Choosing Galactic Web Development does more than launch your website — it backs real effort and ambition from the ground up.",
               points: [
-                "You are working with a driven 17-year-old entrepreneur building a long-term web agency from the ground up — focused on earning results, not chasing quick wins.",
-                "Every project goes directly into strengthening the business, tools, and quality of service delivered to clients.",
-                "No agency layers or shortcuts — because I am building my reputation from day one, every single client gets my full attention.",
-                "Working directly with me means faster decisions, clear priorities, and a founder genuinely invested in helping your business succeed online."
+                "Your project directly helps cover real athletics expenses: gear, spikes, travel, competition trips, and training costs.",
+                "You are investing in a 17-year-old entrepreneur willing to work for his future rather than sit back and wait for support.",
+                "Because I am building my reputation from day one, every single client gets my full attention — no agency layers or shortcuts.",
+                "Working directly with me means you get a founder right in your corner who wants both your project and my sporting career to succeed."
               ]
             },
             {
               heavy: "What I bring",
               serif: "to every project",
-              intro: "An entrepreneurial mindset shapes how I design, build, communicate, and look after every site.",
+              intro: "Track discipline translates directly into how I design, build, communicate, and look after every site.",
               points: [
                 "Fast, mobile-first websites designed so visitors can quickly see what you offer and get in touch.",
-                "Business-first consistency: clear timelines, honest communication in plain English, and work delivered when promised.",
+                "Athlete-level consistency: clear timelines, honest communication in plain English, and work delivered when promised.",
                 "Direct founder-to-client access — email me directly and you talk straight to the person building and updating your site.",
                 "Ongoing care built in: every package includes a monthly plan from €50/month covering updates, edits, and ongoing support as you grow."
               ]
@@ -109,8 +132,8 @@ export default function HomePage() {
               serif: "True",
               title: "Speed",
               description: "Built to load quickly across phones, tablets, and desktop screens.",
-              imageSrc: "https://img.b2bpic.net/free-photo/man-using-digital-tablet_53876-119721.jpg",
-              imageAlt: "responsive website design on tablet",
+              imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg",
+              imageAlt: "Person working remotely on a laptop in a bright room",
               href: "#pricing-silver-tiers",
               linkText: "See packages"
             },
@@ -118,8 +141,8 @@ export default function HomePage() {
               serif: "Clean",
               title: "Design",
               description: "Custom, mobile-friendly design focused on making it easy for visitors to get in touch.",
-              imageSrc: "https://img.b2bpic.net/free-photo/luminescent-technology-application_23-2151876475.jpg",
-              imageAlt: "modern web interface on smartphone",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg",
+              imageAlt: "Business owner seated in a minimalist studio setting",
               href: "#contact-visit-slab",
               linkText: "Send inquiry"
             }
@@ -248,7 +271,7 @@ export default function HomePage() {
           sentText="Thanks, I will reply soon"
           sendingText="Sending..."
           errorText="Not sent, please try again"
-          imageSrc="https://img.b2bpic.net/free-photo/minimalist-office-interior-design_23-2151826254.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg"
           address=""
           phone=""
           email="galacticwebdevelopment@gmail.com"

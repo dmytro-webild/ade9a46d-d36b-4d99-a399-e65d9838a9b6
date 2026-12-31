@@ -99,8 +99,8 @@ function LayoutShell() {
           copyright="© 2026 Galactic Web Development · Operated by Gradie Luhuta · Ireland"
           titleHeavy="Launch faster,"
           titleSerif="go further."
-          imageSrc="https://img.b2bpic.net/free-photo/empty-ai-tech-agency-workspace-providing-custom-software-development-services_482257-120228.jpg"
-          imageAlt="bright creative studio office space"
+          imageSrc="https://img.b2bpic.net/free-photo/smiling-girl-student-looking-camera-sitting-cafe-table_1163-5164.jpg"
+          imageAlt="Smiling person seated at a cafe table working on a laptop"
           pagesTitle="Agency"
           pages={[
             {

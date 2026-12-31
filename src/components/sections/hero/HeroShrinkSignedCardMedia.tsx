@@ -2,12 +2,11 @@ import { useEffect, useRef } from "react";
 import { easeOut, motion, useMotionTemplate, useMotionValue, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import JetexTitle from "@/components/kit/JetexTitleMedia";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
 import { MotionMedia } from "@/components/kit/Media";
 import ScrollScrubVideo from "@/components/kit/ScrollScrubVideo";
-import GrainTitle from "@/components/kit/GrainTitle";
-import SiteLogo from "@/components/SiteLogo";
 import { useVideoInk } from "@/components/kit/useVideoInk";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -18,7 +17,6 @@ type HeroShrinkSignedCardMediaProps = {
   eyebrow?: string;
   title?: string;
   serifTitle?: string;
-  logoSrc?: string;
   primaryButton?: HeroButton;
   secondaryButton?: HeroButton;
   imageSrc?: string;
@@ -67,7 +65,6 @@ const HeroShrinkSignedCardMedia = ({
   eyebrow = "Private aviation, Geneva",
   title = "Aurel Vance",
   serifTitle = "Founder and pilot",
-  logoSrc,
   primaryButton = { text: "Business enquiries", href: "#contact" },
   secondaryButton,
   imageSrc: givenImage,
@@ -82,8 +79,6 @@ const HeroShrinkSignedCardMedia = ({
   const imageSrc = givenImage ?? "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=1600";
   const reduce = useReducedMotion() ?? false;
   const track = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const logoRef = useRef<HTMLDivElement>(null);
   useVideoInk(track);
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
   const still = useMotionValue(0);
@@ -178,21 +173,10 @@ const HeroShrinkSignedCardMedia = ({
 
         <motion.div
           style={{ opacity: contentOpacity, y: contentY, pointerEvents: contentEvents }}
-          className="absolute inset-0 z-20 flex flex-col justify-end pb-[clamp(2rem,5svh,3.5rem)] text-white"
+          className="absolute inset-x-0 bottom-0 z-20 pb-[clamp(2rem,5svh,3.5rem)] text-white"
         >
-          {title && <GrainTitle titleRef={titleRef} logoRef={logoSrc ? logoRef : undefined} text={title} />}
-          <div className="relative z-10 mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,2.5rem)] lg:flex-row lg:items-end lg:justify-between">
+          <div className="mx-auto flex w-[var(--container)] flex-col gap-[clamp(1.5rem,3vw,2.5rem)] lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0 lg:max-w-[62%]">
-              {logoSrc && (
-                <div ref={logoRef} data-hero-ink="" className="mb-[clamp(0.75rem,1.6vw,1.25rem)] w-fit text-white">
-                  <SiteLogo
-                    src={logoSrc}
-                    alt=""
-                    decoding="async"
-                    className="h-[clamp(2.75rem,5vw,4.5rem)] w-auto shrink-0 object-left"
-                  />
-                </div>
-              )}
               {eyebrow && (
                 <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.1} inViewMargin="0px" className="mb-[clamp(0.75rem,1.5vw,1.25rem)] w-fit max-w-full">
                   <p data-hero-ink="" className="flex items-center gap-2.5 text-[length:var(--text-label)] font-medium uppercase leading-[1.2] tracking-[var(--label-tracking)] text-white/90">
@@ -202,13 +186,7 @@ const HeroShrinkSignedCardMedia = ({
                 </ColorBlockReveal>
               )}
               {title && (
-                <h1
-                  ref={titleRef}
-                  data-hero-ink=""
-                  className="text-balance pb-[0.06em] text-left text-[length:calc(var(--text-display)*1.2)] leading-[0.86] [overflow-wrap:anywhere]"
-                >
-                  {title}
-                </h1>
+                <JetexTitle as="h1" data-hero-ink="" heavy={title} delay={introDelay + 0.25} inViewMargin="0px" className="text-balance text-[length:calc(var(--text-display)*1.2)] leading-[0.86]" />
               )}
               {serifTitle && (
                 <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={introDelay + 0.4} inViewMargin="0px" className="mt-[clamp(0.5rem,1.2vw,1rem)] w-fit max-w-full pb-[0.1em]">
