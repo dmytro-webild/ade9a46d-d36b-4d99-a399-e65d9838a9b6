@@ -8,8 +8,8 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          These Terms &amp; Conditions apply to your use of this website and to any web design, development, or ongoing website support services provided by <strong>Gradie Luhuta</strong>, operated by <strong>Gradie Luhuta</strong> (Ireland, Ulster region). Contact:{" "}
-          <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>.
+          These Terms &amp; Conditions apply to your use of this website and to any web design, development, or ongoing website support services provided by <strong>Gradie Luhuta</strong> (Ireland, Ulster region). Contact:{" "}
+          <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>.
         </p>
         <p>
           Where a client commissions work, a written project proposal or invoice confirms the exact deliverables, timeline, and fees. If any term in a signed written agreement conflicts with these general terms, the written agreement takes priority.
@@ -122,7 +122,7 @@ const sections: LegalSectionItem[] = [
       <>
         <p>
           Either party may end an ongoing monthly support plan by emailing{" "}
-          <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>{" "}
+          <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>{" "}
           with at least 14 days&apos; notice before the next billing date. Project cancellation terms and consumer cooling-off rights are explained in our{" "}
           <Link to="/refund-policy">Refund Policy</Link>.
         </p>
