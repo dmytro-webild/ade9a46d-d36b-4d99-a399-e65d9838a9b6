@@ -29,8 +29,8 @@ const sections: LegalSectionItem[] = [
               Contact email
             </dt>
             <dd className="text-[length:var(--text-body)] text-foreground">
-              <a href="mailto:galacticwebdevelopment@gmail.com">
-                galacticwebdevelopment@gmail.com
+              <a href="mailto:gradieluhutamain@gmail.com">
+                gradieluhutamain@gmail.com
               </a>
             </dd>
           </div>
@@ -48,7 +48,7 @@ const sections: LegalSectionItem[] = [
             </dt>
             <dd className="text-[length:var(--text-small)] leading-[1.55] text-muted-foreground">
               Full postal address, direct telephone number, and applicable business/tax registration details are provided on written quotes, project agreements, and invoices, or immediately on request via{" "}
-              <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>.
+              <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>.
             </dd>
           </div>
         </dl>
@@ -73,7 +73,7 @@ const sections: LegalSectionItem[] = [
         </ul>
         <p>
           <strong>Copyright or privacy takedown requests:</strong> if you are a copyright owner — or an individual pictured in a photograph on this site — and would like attribution updated or an image removed, email{" "}
-          <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>{" "}
+          <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>{" "}
           with the page URL and description. Valid requests are addressed promptly.
         </p>
       </>
@@ -115,7 +115,7 @@ const sections: LegalSectionItem[] = [
         </ul>
         <p>
           If you experience any accessibility barrier on this site or need information in an alternative format, please email{" "}
-          <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>.
+          <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>.
         </p>
       </>
     ),

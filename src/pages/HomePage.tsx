@@ -41,7 +41,7 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutTwoVoiceStatement" data-webild-section-id="AboutTwoVoiceStatement-1" data-section="about">
         <AboutTwoVoiceStatement
-          monogram="GWD"
+          monogram="GL"
           label="Founder's story"
           text="I am Gradie Luhuta, a 17-year-old entrepreneur building fast websites that help businesses grow."
           serifWords={[
@@ -73,7 +73,7 @@ export default function HomePage() {
           }}
           secondaryButton={{
             text: "Email me directly",
-            href: "mailto:galacticwebdevelopment@gmail.com"
+            href: "mailto:gradieluhutamain@gmail.com"
           }}
           pillars={[
             {
@@ -251,7 +251,7 @@ export default function HomePage() {
           imageSrc="https://img.b2bpic.net/free-photo/minimalist-office-interior-design_23-2151826254.jpg"
           address=""
           phone=""
-          email="galacticwebdevelopment@gmail.com"
+          email="gradieluhutamain@gmail.com"
           hours={[]}
           askTime={false}
         />

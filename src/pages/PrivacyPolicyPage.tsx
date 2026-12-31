@@ -8,11 +8,11 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          Gradie Luhuta is operated by <strong>Gradie Luhuta</strong>, based in Ireland (Ulster region). For the purposes of the EU General Data Protection Regulation (GDPR), the Irish Data Protection Act 2018, and — where applicable to visitors in Northern Ireland or the United Kingdom — the UK GDPR and UK Data Protection Act 2018, Gradie Luhuta is the data controller responsible for personal data collected through this website.
+          <strong>Gradie Luhuta</strong> is based in Ireland (Ulster region). For the purposes of the EU General Data Protection Regulation (GDPR), the Irish Data Protection Act 2018, and — where applicable to visitors in Northern Ireland or the United Kingdom — the UK GDPR and UK Data Protection Act 2018, Gradie Luhuta is the data controller responsible for personal data collected through this website.
         </p>
         <p>
           Privacy contact email:{" "}
-          <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>.
+          <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>.
           A full correspondence address for contractual or data-protection requests is available directly on request via email and is supplied on project agreements and invoices.
         </p>
       </>
@@ -32,7 +32,7 @@ const sections: LegalSectionItem[] = [
           </li>
           <li>
             <strong>Direct email correspondence:</strong> any information you choose to include if you email{" "}
-            <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>.
+            <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>.
           </li>
           <li>
             <strong>Privacy preference record:</strong> stored locally in your browser (not sent to us) so your cookie preference is remembered.
@@ -82,7 +82,7 @@ const sections: LegalSectionItem[] = [
         <ul>
           <li>
             <strong>Form delivery service:</strong> forwards your submitted inquiry form to{" "}
-            <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>.
+            <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>.
           </li>
           <li>
             <strong>Google Fonts:</strong> loads the Mona Sans and Instrument Serif typefaces used on this site. When your browser requests those fonts, your IP address is transmitted to Google servers.
@@ -133,7 +133,7 @@ const sections: LegalSectionItem[] = [
         </ul>
         <p>
           To exercise any right, email{" "}
-          <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>. We aim to reply within one calendar month.
+          <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>. We aim to reply within one calendar month.
         </p>
       </>
     ),

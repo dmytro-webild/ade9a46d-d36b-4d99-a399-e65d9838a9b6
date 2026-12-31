@@ -75,8 +75,8 @@ function LayoutShell() {
           }}
           contact={[
             {
-              label: "galacticwebdevelopment@gmail.com",
-              href: "mailto:galacticwebdevelopment@gmail.com",
+              label: "gradieluhutamain@gmail.com",
+              href: "mailto:gradieluhutamain@gmail.com",
             },
           ]}
           logoSrc="https://storage.googleapis.com/webild/generated/logos/ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647805126.svg"
@@ -97,8 +97,8 @@ function LayoutShell() {
       <div data-webild-section="Footer" id="footer" data-section="footer">
         <FooterTabPanel
           brand="Gradie Luhuta"
-          email="galacticwebdevelopment@gmail.com"
-          copyright="© 2026 Gradie Luhuta · Operated by Gradie Luhuta · Ireland"
+          email="gradieluhutamain@gmail.com"
+          copyright="© 2026 Gradie Luhuta · Ireland"
           titleHeavy="Launch faster,"
           titleSerif="go further."
           imageSrc="https://img.b2bpic.net/free-photo/empty-ai-tech-agency-workspace-providing-custom-software-development-services_482257-120228.jpg"

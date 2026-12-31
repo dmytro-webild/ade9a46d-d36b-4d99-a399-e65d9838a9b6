@@ -35,7 +35,7 @@ const sections: LegalSectionItem[] = [
       <ul>
         <li>
           You can cancel your monthly support plan at any time by emailing{" "}
-          <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>{" "}
+          <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>{" "}
           with at least <strong>14 days&apos; notice</strong> before your next billing date.
         </li>
         <li>
@@ -77,7 +77,7 @@ const sections: LegalSectionItem[] = [
       <>
         <p>
           Email{" "}
-          <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>{" "}
+          <a href="mailto:gradieluhutamain@gmail.com">gradieluhutamain@gmail.com</a>{" "}
           with your name, project name or invoice reference, and a short note explaining your request. We aim to confirm receipt within <strong>2 business days</strong> and process any approved refund to your original payment method within <strong>10 business days</strong>.
         </p>
         <p>
