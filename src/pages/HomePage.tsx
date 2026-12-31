@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <>
       <NameWipeLoader
-        name="Galactic Web Development"
+        name="Gradie Luhuta"
         logoSrc="https://storage.googleapis.com/webild/generated/logos/ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647805126.svg"
       />
 
@@ -64,8 +64,8 @@ export default function HomePage() {
           ]}
           paragraphs={[
             "Building a real business from scratch at 17 means every project matters — there is no agency cushion, no outsourced hand-off, and no room for shortcuts. Results and reputation come first.",
-            "Right now I am 17 — turning 18 on January 30, 2027 — running Galactic Web Development independently from Ireland and working directly with business owners who want a sharper online presence. When you hire me, you are not paying for layers of account managers or bloated retainers. You work straight with the founder designing, coding, and looking after your site.",
-            "I started Galactic Web Development to turn technical skill and entrepreneurial drive into real value for clients. Every build is focused on speed, clear messaging, mobile-first design, and making it effortless for visitors to get in touch — with ongoing care built in so your site keeps working hard as your business grows."
+            "Right now I am 17 — turning 18 on January 30, 2027 — running Gradie Luhuta independently from Ireland and working directly with business owners who want a sharper online presence. When you hire me, you are not paying for layers of account managers or bloated retainers. You work straight with the founder designing, coding, and looking after your site.",
+            "I started Gradie Luhuta to turn technical skill and entrepreneurial drive into real value for clients. Every build is focused on speed, clear messaging, mobile-first design, and making it effortless for visitors to get in touch — with ongoing care built in so your site keeps working hard as your business grows."
           ]}
           primaryButton={{
             text: "Claim €200 founding offer",
@@ -79,7 +79,7 @@ export default function HomePage() {
             {
               heavy: "Why work with a",
               serif: "young entrepreneur",
-              intro: "Choosing Galactic Web Development means partnering with a founder who treats your business like his own reputation depends on it — because it does.",
+              intro: "Choosing Gradie Luhuta means partnering with a founder who treats your business like his own reputation depends on it — because it does.",
               points: [
                 "You are working with a driven 17-year-old entrepreneur building a long-term web agency from the ground up — focused on earning results, not chasing quick wins.",
                 "Every project goes directly into strengthening the business, tools, and quality of service delivered to clients.",
@@ -162,7 +162,7 @@ export default function HomePage() {
               name: "Founding Offer",
               price: "€200",
               period: "one-time build + €50/month plan",
-              description: "For my first 2 clients only as I launch Galactic Web Development.",
+              description: "For my first 2 clients only as I launch Gradie Luhuta.",
               features: [
                 "Custom responsive website",
                 "Mobile-first speed & layout",

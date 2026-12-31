@@ -317,7 +317,7 @@ const ContactVisitSlab = ({
                     htmlFor={`${uid}-consent`}
                     className="cursor-pointer text-pretty text-[length:var(--text-small)] leading-[1.5] text-secondary-foreground/90"
                   >
-                    I agree to Galactic Web Development using my name, email, and message to reply to this inquiry, as described in the{" "}
+                    I agree to Gradie Luhuta using my name, email, and message to reply to this inquiry, as described in the{" "}
                     <Link to="/privacy-policy" className="font-semibold underline underline-offset-4 hover:opacity-75">
                       Privacy Policy
                     </Link>

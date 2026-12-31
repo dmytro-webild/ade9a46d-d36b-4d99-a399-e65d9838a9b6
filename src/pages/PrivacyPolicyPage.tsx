@@ -8,7 +8,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          Galactic Web Development is operated by <strong>Gradie Luhuta</strong>, based in Ireland (Ulster region). For the purposes of the EU General Data Protection Regulation (GDPR), the Irish Data Protection Act 2018, and — where applicable to visitors in Northern Ireland or the United Kingdom — the UK GDPR and UK Data Protection Act 2018, Gradie Luhuta is the data controller responsible for personal data collected through this website.
+          Gradie Luhuta is operated by <strong>Gradie Luhuta</strong>, based in Ireland (Ulster region). For the purposes of the EU General Data Protection Regulation (GDPR), the Irish Data Protection Act 2018, and — where applicable to visitors in Northern Ireland or the United Kingdom — the UK GDPR and UK Data Protection Act 2018, Gradie Luhuta is the data controller responsible for personal data collected through this website.
         </p>
         <p>
           Privacy contact email:{" "}
@@ -189,7 +189,7 @@ export default function PrivacyPolicyPage() {
     <LegalPageLayout
       titleHeavy="Privacy"
       titleSerif="policy"
-      summary="How Galactic Web Development collects, uses, protects, and deletes personal data under GDPR, the Irish Data Protection Act 2018, and applicable UK GDPR rules."
+      summary="How Gradie Luhuta collects, uses, protects, and deletes personal data under GDPR, the Irish Data Protection Act 2018, and applicable UK GDPR rules."
       sections={sections}
       currentPath="/privacy-policy"
     />

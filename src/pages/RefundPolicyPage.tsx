@@ -7,7 +7,7 @@ const sections: LegalSectionItem[] = [
     heading: "Fair, clear refund & cancellation terms",
     content: (
       <p>
-        This policy explains how cancellations and refunds work for custom website builds (including the €200 Founding Offer) and the <strong>monthly ongoing support plan</strong> (€50/month for Founding Offer and Starter, €100/month for Pro, and €200/month for Scale) offered by Galactic Web Development. Nothing in this policy affects your statutory rights under the Irish Consumer Rights Act 2022 or applicable EU/UK consumer protection law.
+        This policy explains how cancellations and refunds work for custom website builds (including the €200 Founding Offer) and the <strong>monthly ongoing support plan</strong> (€50/month for Founding Offer and Starter, €100/month for Pro, and €200/month for Scale) offered by Gradie Luhuta. Nothing in this policy affects your statutory rights under the Irish Consumer Rights Act 2022 or applicable EU/UK consumer protection law.
       </p>
     ),
   },
@@ -17,7 +17,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <ul>
         <li>
-          <strong>Before work starts:</strong> if you cancel in writing before design or development begins, any deposit or build fee already paid directly to Galactic Web Development is refunded in full.
+          <strong>Before work starts:</strong> if you cancel in writing before design or development begins, any deposit or build fee already paid directly to Gradie Luhuta is refunded in full.
         </li>
         <li>
           <strong>After work has begun:</strong> because each website is custom-built for your business, refunds reflect only the portion of work not yet carried out. Any completed design, code, or revision work already delivered is charged fairly against the amount paid, and you receive any remaining unused balance.
@@ -66,7 +66,7 @@ const sections: LegalSectionItem[] = [
     heading: "Non-refundable third-party costs",
     content: (
       <p>
-        Costs paid on your behalf to outside providers — such as domain name registrations, third-party hosting subscriptions, paid plugins, or paid stock media licences — cannot be refunded by Galactic Web Development once purchased, because those providers control their own billing and refund rules.
+        Costs paid on your behalf to outside providers — such as domain name registrations, third-party hosting subscriptions, paid plugins, or paid stock media licences — cannot be refunded by Gradie Luhuta once purchased, because those providers control their own billing and refund rules.
       </p>
     ),
   },

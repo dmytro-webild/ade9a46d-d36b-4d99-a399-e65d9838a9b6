@@ -8,7 +8,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          These Terms &amp; Conditions apply to your use of this website and to any web design, development, or ongoing website support services provided by <strong>Galactic Web Development</strong>, operated by <strong>Gradie Luhuta</strong> (Ireland, Ulster region). Contact:{" "}
+          These Terms &amp; Conditions apply to your use of this website and to any web design, development, or ongoing website support services provided by <strong>Gradie Luhuta</strong>, operated by <strong>Gradie Luhuta</strong> (Ireland, Ulster region). Contact:{" "}
           <a href="mailto:galacticwebdevelopment@gmail.com">galacticwebdevelopment@gmail.com</a>.
         </p>
         <p>
@@ -26,7 +26,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          Galactic Web Development provides custom website design, front-end build, launch setup, and ongoing updates/support. Every website package includes a <strong>monthly ongoing support plan</strong> covering reasonable routine content edits, minor layout adjustments, and ongoing care as agreed in your project scope (<strong>€50/month</strong> for Founding Offer and Starter, <strong>€100/month</strong> for Pro, and <strong>€200/month</strong> for Scale).
+          Gradie Luhuta provides custom website design, front-end build, launch setup, and ongoing updates/support. Every website package includes a <strong>monthly ongoing support plan</strong> covering reasonable routine content edits, minor layout adjustments, and ongoing care as agreed in your project scope (<strong>€50/month</strong> for Founding Offer and Starter, <strong>€100/month</strong> for Pro, and <strong>€200/month</strong> for Scale).
         </p>
         <ul>
           <li>
@@ -65,7 +65,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          All prices shown on this website are stated in <strong>Euro (€)</strong>. Unless stated otherwise on your invoice, prices reflect the total fee charged by Galactic Web Development (VAT status is confirmed on each invoice if applicable).
+          All prices shown on this website are stated in <strong>Euro (€)</strong>. Unless stated otherwise on your invoice, prices reflect the total fee charged by Gradie Luhuta (VAT status is confirmed on each invoice if applicable).
         </p>
         <p>
           Payment schedules for one-time builds (such as deposits or milestone instalments) and billing dates for your monthly support plan are confirmed in writing before work begins. Late or missed monthly payments may pause non-urgent updates or managed services until the balance is settled.
@@ -83,7 +83,7 @@ const sections: LegalSectionItem[] = [
     content: (
       <>
         <p>
-          <strong>This website:</strong> the Galactic Web Development logo, brand name, written copy, and custom code may not be copied, scraped, or reused without written permission. Third-party stock photographs displayed on this site remain the copyright of their respective creators and licensors. See{" "}
+          <strong>This website:</strong> the Gradie Luhuta logo, brand name, written copy, and custom code may not be copied, scraped, or reused without written permission. Third-party stock photographs displayed on this site remain the copyright of their respective creators and licensors. See{" "}
           <Link to="/legal-notice">Legal Notice &amp; Credits</Link> for full details.
         </p>
         <p>
@@ -110,7 +110,7 @@ const sections: LegalSectionItem[] = [
           Nothing in these terms limits or excludes liability that cannot legally be limited or excluded under Irish, EU, or UK law — including liability for death or personal injury caused by negligence, fraud, fraudulent misrepresentation, or statutory consumer rights that cannot be waived.
         </p>
         <p>
-          Subject to that exception, Galactic Web Development is not liable for indirect or consequential loss (such as lost profits, lost business, or loss of data) arising from your use of this site or delays caused by third-party hosting providers, domain registrars, or client-supplied materials. For paid commercial projects, our total liability under any contract is capped at the total fees paid by you for the specific project in the 12 months preceding the claim.
+          Subject to that exception, Gradie Luhuta is not liable for indirect or consequential loss (such as lost profits, lost business, or loss of data) arising from your use of this site or delays caused by third-party hosting providers, domain registrars, or client-supplied materials. For paid commercial projects, our total liability under any contract is capped at the total fees paid by you for the specific project in the 12 months preceding the claim.
         </p>
       </>
     ),
