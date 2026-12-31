@@ -8,7 +8,6 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import monogram from "@/components/kit/monogram";
 import useMenuDialog from "@/components/kit/useMenuDialog";
-import useScrollHide from "@/components/kit/useScrollHide";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
@@ -94,7 +93,6 @@ const NavbarMonogramSilverMedia = ({
   const reduce = useReducedMotion();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
-  const hidden = useScrollHide() && !open;
   const panelRef = useRef<HTMLDivElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
@@ -107,8 +105,7 @@ const NavbarMonogramSilverMedia = ({
       <div
         data-nav-chrome
         className={cn(
-          "fixed inset-x-0 top-0 z-[80] flex h-[4rem] items-center justify-between gap-3 px-[var(--gutter)] transition-[background-color,border-color,color,translate] duration-500 motion-reduce:transition-none lg:px-[1.25rem]",
-          hidden && "-translate-y-full",
+          "fixed inset-x-0 top-0 z-[80] flex h-[4rem] items-center justify-between gap-3 px-[var(--gutter)] transition-[background-color,border-color,color] duration-500 motion-reduce:transition-none lg:px-[1.25rem]",
           open
             ? "border-b border-transparent bg-transparent text-deep-foreground"
             : heroTop
