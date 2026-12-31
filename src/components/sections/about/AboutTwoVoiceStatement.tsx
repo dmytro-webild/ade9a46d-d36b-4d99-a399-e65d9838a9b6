@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -48,18 +49,32 @@ const AboutTwoVoiceStatement = ({
             {label}
           </p>
         )}
-        <h2 aria-label={text} className="flex max-w-[18ch] flex-wrap justify-center gap-y-[0.04em] text-[length:var(--text-display)] leading-[0.92] [overflow-wrap:anywhere]">
-          {text.split(" ").map((word, i, words) => {
-            const serif = marks.includes(clean(word));
-            return (
-              <div key={i} aria-hidden="true" className="max-w-full">
-                <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={i * 0.035} className="max-w-full" contentClassName={i < words.length - 1 ? "block pb-[0.08em] pr-[0.25em]" : "block pb-[0.08em]"}>
-                  <div className={serif ? "font-serif font-normal tracking-[-0.01em] text-accent [font-stretch:100%]" : undefined}>{word}</div>
-                </ColorBlockReveal>
-              </div>
-            );
-          })}
-        </h2>
+        <ColorBlockReveal
+          flow
+          direction="right"
+          colorClassName="bg-current"
+          delay={0.12}
+          className="w-fit max-w-full"
+          contentClassName="block pb-[0.08em]"
+        >
+          <h2 className="max-w-[18ch] text-center text-[length:var(--text-display)] leading-[0.92] [overflow-wrap:anywhere]">
+            {text.split(" ").map((word, i, words) => {
+              const serif = marks.includes(clean(word));
+              return (
+                <Fragment key={`${word}-${i}`}>
+                  {serif ? (
+                    <span className="font-serif font-normal tracking-[-0.01em] text-accent [font-stretch:100%]">
+                      {word}
+                    </span>
+                  ) : (
+                    word
+                  )}
+                  {i < words.length - 1 ? " " : null}
+                </Fragment>
+              );
+            })}
+          </h2>
+        </ColorBlockReveal>
       </div>
     </section>
   );

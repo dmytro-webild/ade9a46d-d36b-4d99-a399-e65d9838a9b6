@@ -1,9 +1,9 @@
 import { motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import JetexTitle from "@/components/kit/JetexTitle";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
+import GradientWaveText from "@/components/showcase/GradientWaveText";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import Media from "@/components/kit/Media";
 
@@ -89,9 +89,6 @@ const AboutFounderStory = ({
   ariaLabel = "Founder story",
   className,
 }: AboutFounderStoryProps) => {
-  const reduce = useReducedMotion();
-  const kit = useKitMotion();
-
   return (
     <section
       aria-label={ariaLabel}
@@ -105,7 +102,25 @@ const AboutFounderStory = ({
                 {label}
               </p>
             )}
-            <JetexTitle heavy={titleHeavy} serif={titleSerif} serifClassName="text-accent" className="text-[length:var(--text-h1)]" />
+            <GradientWaveText
+              as="h2"
+              text={[titleHeavy, titleSerif].filter(Boolean).join(" ")}
+              waveColor="var(--accent)"
+              startOpacity={0.22}
+              start="top 84%"
+              end="top 22%"
+              waveDuration={0.95}
+              scrub={0.85}
+              className="block text-left text-[length:var(--text-h1)] leading-[0.9] [overflow-wrap:anywhere]"
+            >
+              {titleHeavy && <span className="block pb-[0.06em]">{titleHeavy}</span>}
+              {titleHeavy && titleSerif ? " " : null}
+              {titleSerif && (
+                <span className="block pb-[0.06em] font-serif font-normal uppercase tracking-[-0.01em] text-accent [font-stretch:100%]">
+                  {titleSerif}
+                </span>
+              )}
+            </GradientWaveText>
             {facts.length > 0 && (
               <dl className="mt-2 grid grid-cols-1 gap-4 border-t border-foreground/15 pt-5 sm:grid-cols-2 lg:grid-cols-1">
                 {facts.map((fact) => (
@@ -124,21 +139,23 @@ const AboutFounderStory = ({
 
           <div className="flex min-w-0 flex-col gap-[clamp(1.15rem,2vw,1.6rem)]">
             {paragraphs.map((paragraph, i) => (
-              <motion.p
+              <GradientWaveText
                 key={paragraph.slice(0, 32)}
-                initial={reduce ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: kit.base, ease: kit.ease, delay: i * 0.06 }}
+                as="p"
+                text={paragraph}
+                waveColor="var(--accent)"
+                startOpacity={0.24}
+                start={i === 0 ? "top 82%" : "top 84%"}
+                end={i === 0 ? "bottom 32%" : "bottom 30%"}
+                waveDuration={0.95}
+                scrub={0.9}
                 className={cn(
                   "text-pretty [overflow-wrap:anywhere]",
                   i === 0
                     ? "font-serif text-[length:clamp(1.35rem,1.1rem+0.9vw,1.85rem)] leading-[1.3] text-foreground"
                     : "text-[length:var(--text-body-lg)] leading-[1.6] text-foreground/80",
                 )}
-              >
-                {paragraph}
-              </motion.p>
+              />
             ))}
 
             {(primaryButton || secondaryButton) && (
@@ -175,16 +192,36 @@ const AboutFounderStory = ({
                 contentClassName="kit-card flex h-full flex-col gap-[clamp(1.25rem,2vw,1.75rem)] border-t-2 border-accent p-[clamp(1.5rem,3vw,2.5rem)]"
               >
                 <div className="flex flex-col gap-3">
-                  <JetexTitle
+                  <GradientWaveText
                     as="h3"
-                    heavy={pillar.heavy}
-                    serif={pillar.serif}
-                    serifClassName="text-accent"
-                    className="text-[length:var(--text-h2)]"
+                    text={[pillar.heavy, pillar.serif].filter(Boolean).join(" ")}
+                    waveColor="var(--accent)"
+                    startOpacity={0.22}
+                    start="top 82%"
+                    end="top 26%"
+                    waveDuration={0.9}
+                    scrub={0.85}
+                    className="block text-left text-[length:var(--text-h2)] leading-[0.9] [overflow-wrap:anywhere]"
+                  >
+                    {pillar.heavy && <span className="block pb-[0.06em]">{pillar.heavy}</span>}
+                    {pillar.heavy && pillar.serif ? " " : null}
+                    {pillar.serif && (
+                      <span className="block pb-[0.06em] font-serif font-normal uppercase tracking-[-0.01em] text-accent [font-stretch:100%]">
+                        {pillar.serif}
+                      </span>
+                    )}
+                  </GradientWaveText>
+                  <GradientWaveText
+                    as="p"
+                    text={pillar.intro}
+                    waveColor="var(--accent)"
+                    startOpacity={0.24}
+                    start="top 84%"
+                    end="bottom 34%"
+                    waveDuration={0.9}
+                    scrub={0.9}
+                    className="max-w-[34rem] text-pretty text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
                   />
-                  <p className="max-w-[34rem] text-pretty text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">
-                    {pillar.intro}
-                  </p>
                 </div>
                 <ul className="mt-auto flex flex-col">
                   {pillar.points.map((point, pointIndex) => (
