@@ -6,7 +6,7 @@ import { twMerge } from "tailwind-merge";
 import JetexTitle from "@/components/kit/JetexTitle";
 import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import { useKitMotion } from "@/components/kit/kitMotion";
-import ContourLinesBackground from "@/components/backgrounds/ContourLinesBackground";
+import BeamsBackground from "@/components/backgrounds/BeamsBackground";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -124,8 +124,9 @@ const FooterTabPanel = ({
   return (
     <footer aria-label={ariaLabel ?? "Footer"} className={cn("relative bg-secondary px-[0.8125rem] pb-[0.8125rem] pt-[clamp(1rem,3vw,2.5rem)] text-secondary-foreground", className)}>
       <div className="relative isolate overflow-hidden rounded-[var(--radius-card)] bg-deep text-deep-foreground">
-        <div aria-hidden="true" className="kit-pattern !absolute">
-          <ContourLinesBackground className="text-deep-foreground/10" />
+        <div aria-hidden="true" className="kit-pattern !absolute isolate">
+          <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_100%,color-mix(in_srgb,var(--accent)_22%,transparent),transparent_72%)]" />
+          <BeamsBackground lines={30} beams={20} className="absolute inset-0 z-10 text-accent opacity-40" />
         </div>
         <div className="relative overflow-hidden pb-[clamp(5rem,9vw,7rem)] text-deep-foreground">
           <div className="relative mx-auto flex w-[var(--container)] flex-col items-center pt-[clamp(3.5rem,8vw,6.5rem)]">

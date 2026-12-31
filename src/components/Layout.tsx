@@ -5,6 +5,7 @@ import FooterTabPanel from "@/components/sections/footer/FooterTabPanel";
 import CookieConsent from "@/components/legal/CookieConsent";
 import { CookieConsentProvider } from "@/components/legal/CookieConsentProvider";
 import { useCookieConsent } from "@/components/legal/cookieConsentState";
+import GalacticBackdrop from "@/components/backgrounds/GalacticBackdrop";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -33,9 +34,10 @@ function LayoutShell() {
     <div
       className="relative isolate flex min-h-svh flex-col bg-background text-foreground"
       data-button="silver"
-      data-card="filled"
+      data-card="glass"
       data-pattern="contour"
     >
+      <GalacticBackdrop />
       <ScrollManager />
 
       <a href="#main-content" className="skip-link">
@@ -86,7 +88,7 @@ function LayoutShell() {
         tabIndex={-1}
         className="flex-grow outline-none"
         data-button="silver"
-        data-card="filled"
+        data-card="glass"
         data-pattern="contour"
       >
         <Outlet />
