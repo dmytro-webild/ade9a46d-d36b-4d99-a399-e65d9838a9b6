@@ -19,7 +19,7 @@ export default function HomePage() {
         <HeroShrinkSignedCardMedia videoSrc="https://storage.googleapis.com/webild/users/user_3OCSAlBqy3cCfl5vY4cGF7exfmd/generated/videos/first-build-ade9a46d-d36b-4d99-a399-e65d9838a9b6-1798647811897.mp4"
           introDelay={2.6}
           eyebrow="Built for growing businesses"
-          title="Galactic Web Development"
+          title="Gradie luhuta trading"
           serifTitle="Fast, custom websites"
           primaryButton={{
             text: "Send an inquiry",
