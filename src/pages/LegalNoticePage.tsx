@@ -65,9 +65,6 @@ const sections: LegalSectionItem[] = [
         </p>
         <ul>
           <li>
-            <strong>Founder&apos;s podium photographs:</strong> &ldquo;Indoor Championships — 2nd place (#506)&rdquo; and &ldquo;Mary Peters Track — 1st place (#199)&rdquo; are personal photographs provided by Gradie Luhuta, with other athletes&apos; and officials&apos; faces blurred for privacy.
-          </li>
-          <li>
             <strong>Brand logo &amp; intro video:</strong> generated specifically for Galactic Web Development (&copy; 2026 Galactic Web Development).
           </li>
           <li>
