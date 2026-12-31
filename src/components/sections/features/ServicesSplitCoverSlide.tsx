@@ -148,7 +148,7 @@ const ServicesSplitCoverSlide = ({
             {caption && <div aria-hidden="true" className="absolute inset-0 bg-black/25" />}
           </motion.div>
           {caption && (
-            <p className="absolute left-[var(--gutter)] top-[clamp(1.5rem,4vw,3rem)] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-white">
+            <p className="absolute left-[var(--gutter)] top-[clamp(5.25rem,7vw,6.25rem)] text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-white">
               {caption}
             </p>
           )}

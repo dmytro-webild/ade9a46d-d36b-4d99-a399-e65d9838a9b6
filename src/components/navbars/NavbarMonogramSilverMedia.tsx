@@ -1,14 +1,13 @@
 "use client";
 
 import SiteLogo from "@/components/SiteLogo";
-import { Link } from "react-router-dom";
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import monogram from "@/components/kit/monogram";
 import useMenuDialog from "@/components/kit/useMenuDialog";
-import useOverPhoto from "@/components/kit/useOverPhoto";
 import useScrollHide from "@/components/kit/useScrollHide";
 import CharacterStaggerButton from "@/components/library/osmo/buttons/CharacterStaggerButton";
 
@@ -46,10 +45,8 @@ const lightness = (color: string) => {
   return (0.2126 * n[0] + 0.7152 * n[1] + 0.0722 * n[2]) / k;
 };
 
-const lightAt = (el: HTMLElement | null) => {
-  if (!el) return false;
-  const r = el.getBoundingClientRect();
-  for (const hit of document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)) {
+const lightAtViewportTop = () => {
+  for (const hit of document.elementsFromPoint(window.innerWidth / 2, 32)) {
     if (hit.closest("[data-nav-chrome]")) continue;
     if (/^(IMG|VIDEO|CANVAS)$/.test(hit.tagName) && hit.clientWidth > window.innerWidth * 0.9) return false;
     const l = lightness(getComputedStyle(hit).backgroundColor);
@@ -58,14 +55,16 @@ const lightAt = (el: HTMLElement | null) => {
   return false;
 };
 
-const useLightUnder = (logoRef: RefObject<HTMLElement | null>, menuRef: RefObject<HTMLElement | null>) => {
-  const [light, setLight] = useState({ logo: false, menu: false });
+const useHeaderSurface = (pathname: string) => {
+  const [state, setState] = useState({ light: false, heroTop: false });
   useEffect(() => {
     let timer = 0;
     const check = () => {
       timer = 0;
-      const next = { logo: lightAt(logoRef.current), menu: lightAt(menuRef.current) };
-      setLight((prev) => (prev.logo === next.logo && prev.menu === next.menu ? prev : next));
+      const hero = document.getElementById("hero");
+      const heroTop = Boolean(hero && window.scrollY < 48);
+      const light = heroTop ? false : lightAtViewportTop();
+      setState((prev) => (prev.light === light && prev.heroTop === heroTop ? prev : { light, heroTop }));
     };
     const schedule = () => {
       if (!timer) timer = window.setTimeout(check, 90);
@@ -78,8 +77,8 @@ const useLightUnder = (logoRef: RefObject<HTMLElement | null>, menuRef: RefObjec
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [logoRef, menuRef]);
-  return light;
+  }, [pathname]);
+  return state;
 };
 
 const NavbarMonogramSilverMedia = ({
@@ -93,92 +92,105 @@ const NavbarMonogramSilverMedia = ({
   closeText = "Close",
 }: NavbarMonogramSilverMediaProps) => {
   const reduce = useReducedMotion();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const hidden = useScrollHide() && !open;
   const panelRef = useRef<HTMLDivElement>(null);
-  const logoRef = useRef<HTMLAnchorElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
   useMenuDialog(open, panelRef, close);
-  const light = useLightUnder(logoRef, menuRef);
-  useOverPhoto(logoRef, !!logoSrc);
+  const { light, heroTop } = useHeaderSurface(pathname);
   const mark = monogram(brand);
 
   return (
     <>
-      <Link
-        ref={logoRef}
-        to="/"
-        aria-label={`${brand} — Home`}
+      <div
         data-nav-chrome
         className={cn(
-          "fixed left-[var(--gutter)] top-[0.875rem] z-[80] flex items-center transition-[color,translate] duration-500 lg:left-[1rem]",
-          hidden && "-translate-y-[calc(100%+1.5rem)]",
-          // An uploaded logo keeps its own colours. One we drew is an inline svg in one colour: white on a picture, else it inverts against the page.
-          logoSrc ? "text-foreground has-[svg]:text-white has-[svg]:mix-blend-difference has-[svg]:data-over-photo:mix-blend-normal has-[svg]:data-over-photo:[filter:drop-shadow(0_0_1px_rgb(0_0_0/0.5))_drop-shadow(0_0_0.5rem_rgb(0_0_0/0.45))]" : open ? "text-deep-foreground" : light.logo ? "text-secondary-foreground" : "text-foreground mix-blend-difference",
+          "fixed inset-x-0 top-0 z-[80] flex h-[4rem] items-center justify-between gap-3 px-[var(--gutter)] transition-[background-color,border-color,color,translate] duration-500 motion-reduce:transition-none lg:px-[1.25rem]",
+          hidden && "-translate-y-full",
+          open
+            ? "border-b border-transparent bg-transparent text-deep-foreground"
+            : heroTop
+              ? "border-b border-transparent bg-gradient-to-b from-black/55 via-black/20 to-transparent text-white"
+              : light
+                ? "border-b border-secondary-foreground/12 bg-secondary/95 text-secondary-foreground backdrop-blur-md"
+                : "border-b border-border/70 bg-background/95 text-foreground backdrop-blur-md",
         )}
       >
-        {logoSrc ? (
-          <div className="flex flex-col items-center gap-[0.25rem]">
-            <SiteLogo src={logoSrc} alt="" decoding="async" className="h-[2.25rem] w-auto object-contain sm:h-[2.6rem]" />
-            <p className="whitespace-nowrap text-[0.55rem] font-semibold uppercase leading-none tracking-[0.14em] opacity-90 sm:text-[0.6rem]">
-              {brand}
-            </p>
-          </div>
-        ) : mark.strokes.length > 0 ? (
-          <svg aria-hidden="true" viewBox={mark.viewBox} fill="none" className="h-[2.75rem] w-auto overflow-visible">
-            {mark.strokes.map(({ d, x }, i) => (
-              <path key={i} d={d} transform={`translate(${x} 0) skewX(-10)`} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
-            ))}
-          </svg>
-        ) : (
-          <p className="font-serif text-[1.75rem] italic leading-none">{mark.text || brand}</p>
-        )}
-      </Link>
-
-      <nav aria-label="Main" data-nav-chrome className={cn("fixed right-[var(--gutter)] top-[1rem] z-[80] flex items-center gap-[0.5rem] transition-[translate] duration-500 lg:right-[1rem]", hidden && "-translate-y-[calc(100%+1.5rem)]")}>
-        {primaryButton && (
-          <div
-            inert={open}
-            className={cn(
-              "hidden transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none lg:block",
-              open ? "pointer-events-none translate-x-[1.5rem] opacity-0 duration-500 ease-[cubic-bezier(0.65,0.05,0,1)]" : "translate-x-0 opacity-100 delay-300",
-            )}
-          >
-            <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} className="btn-primary min-h-[3rem]" />
-          </div>
-        )}
-        <button
-          ref={menuRef}
-          type="button"
-          aria-expanded={open}
-          aria-label={open ? `${closeText} navigation menu` : `Open ${menuText.toLowerCase()} navigation`}
-          onClick={() => setOpen((value) => !value)}
+        <Link
+          to="/"
+          aria-label={`${brand} — Home`}
+          onClick={open ? close : undefined}
           className={cn(
-            "relative flex size-[3rem] items-center justify-center rounded-[var(--radius-button)] border backdrop-blur-[6px] transition-colors duration-500",
-            open
-              ? "border-deep-foreground/40 bg-transparent text-deep-foreground hover:border-deep-foreground"
-              : light.menu
-                ? "border-secondary-foreground/40 bg-secondary/20 text-secondary-foreground hover:border-secondary-foreground"
-                : "border-foreground/40 bg-background/20 text-foreground hover:border-foreground",
+            "flex min-w-0 items-center transition-opacity duration-300 hover:opacity-80",
+            heroTop && !open && "[filter:drop-shadow(0_1px_8px_rgb(0_0_0/0.4))]",
           )}
         >
-          <div
-            aria-hidden="true"
+          {logoSrc ? (
+            <div className="flex min-w-0 items-center gap-[0.5rem] sm:gap-[0.65rem]">
+              <SiteLogo src={logoSrc} alt="" decoding="async" className="h-[1.75rem] w-auto shrink-0 object-contain sm:h-[2rem]" />
+              <p className="truncate text-[0.625rem] font-semibold uppercase leading-none tracking-[0.09em] sm:text-[0.6875rem] sm:tracking-[0.14em]">
+                {brand}
+              </p>
+            </div>
+          ) : mark.strokes.length > 0 ? (
+            <svg aria-hidden="true" viewBox={mark.viewBox} fill="none" className="h-[2.25rem] w-auto overflow-visible">
+              {mark.strokes.map(({ d, x }, i) => (
+                <path key={i} d={d} transform={`translate(${x} 0) skewX(-10)`} stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" />
+              ))}
+            </svg>
+          ) : (
+            <p className="font-serif text-[1.5rem] italic leading-none">{mark.text || brand}</p>
+          )}
+        </Link>
+
+        <nav aria-label="Main" className="flex shrink-0 items-center gap-[0.5rem]">
+          {primaryButton && (
+            <div
+              inert={open}
+              className={cn(
+                "hidden transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none lg:block",
+                open ? "pointer-events-none translate-x-[1.5rem] opacity-0 duration-500 ease-[cubic-bezier(0.65,0.05,0,1)]" : "translate-x-0 opacity-100 delay-300",
+              )}
+            >
+              <CharacterStaggerButton unstyled text={primaryButton.text} href={primaryButton.href} className="btn-primary min-h-[2.75rem]" />
+            </div>
+          )}
+          <button
+            ref={menuRef}
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? `${closeText} navigation menu` : `Open ${menuText.toLowerCase()} navigation`}
+            onClick={() => setOpen((value) => !value)}
             className={cn(
-              "absolute right-[0.8rem] top-1/2 h-px bg-current transition-[translate,rotate,width] duration-700 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
-              open ? "w-[1.2rem] -translate-y-1/2 rotate-45" : "w-[1.4rem] -translate-y-[0.2rem] rotate-0",
+              "relative flex size-[2.75rem] items-center justify-center rounded-[var(--radius-button)] border transition-colors duration-500",
+              open
+                ? "border-deep-foreground/40 bg-transparent text-deep-foreground hover:border-deep-foreground"
+                : heroTop
+                  ? "border-white/40 bg-black/20 text-white backdrop-blur-[6px] hover:border-white"
+                  : light
+                    ? "border-secondary-foreground/35 bg-transparent text-secondary-foreground hover:border-secondary-foreground"
+                    : "border-foreground/35 bg-transparent text-foreground hover:border-foreground",
             )}
-          />
-          <div
-            aria-hidden="true"
-            className={cn(
-              "absolute right-[0.8rem] top-1/2 h-px bg-current transition-[translate,rotate,width] duration-700 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
-              open ? "w-[1.2rem] -translate-y-1/2 -rotate-45" : "w-[0.85rem] translate-y-[0.2rem] rotate-0",
-            )}
-          />
-        </button>
-      </nav>
+          >
+            <div
+              aria-hidden="true"
+              className={cn(
+                "absolute right-[0.7rem] top-1/2 h-px bg-current transition-[translate,rotate,width] duration-700 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
+                open ? "w-[1.2rem] -translate-y-1/2 rotate-45" : "w-[1.35rem] -translate-y-[0.2rem] rotate-0",
+              )}
+            />
+            <div
+              aria-hidden="true"
+              className={cn(
+                "absolute right-[0.7rem] top-1/2 h-px bg-current transition-[translate,rotate,width] duration-700 ease-[cubic-bezier(0.65,0.05,0,1)] motion-reduce:transition-none",
+                open ? "w-[1.2rem] -translate-y-1/2 -rotate-45" : "w-[0.8rem] translate-y-[0.2rem] rotate-0",
+              )}
+            />
+          </button>
+        </nav>
+      </div>
 
       <AnimatePresence>
         {open && (
