@@ -29,8 +29,8 @@ export default function HomePage() {
             text: "Read my story",
             href: "#about"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/metallic-holographic-background_23-2148862199.jpg"
-          imageAlt="Abstract blue digital light streaks across a dark metallic background"
+          imageSrc="https://img.b2bpic.net/free-photo/smiling-woman-laptop-office_23-2147650835.jpg"
+          imageAlt="young entrepreneur working on laptop"
           marquee={[
             "For others, a site is an expense",
             "For us, it is how you grow"
@@ -109,8 +109,8 @@ export default function HomePage() {
               serif: "True",
               title: "Speed",
               description: "Built to load quickly across phones, tablets, and desktop screens.",
-              imageSrc: "https://img.b2bpic.net/free-photo/european-business-man-white-shirt-does-distance-work_343596-2527.jpg",
-              imageAlt: "Person working remotely on a laptop in a bright room",
+              imageSrc: "https://img.b2bpic.net/free-photo/man-using-digital-tablet_53876-119721.jpg",
+              imageAlt: "responsive website design on tablet",
               href: "#pricing-silver-tiers",
               linkText: "See packages"
             },
@@ -118,8 +118,8 @@ export default function HomePage() {
               serif: "Clean",
               title: "Design",
               description: "Custom, mobile-friendly design focused on making it easy for visitors to get in touch.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-black-outfit-sitting-white-background_23-2151982092.jpg",
-              imageAlt: "Business owner seated in a minimalist studio setting",
+              imageSrc: "https://img.b2bpic.net/free-photo/luminescent-technology-application_23-2151876475.jpg",
+              imageAlt: "modern web interface on smartphone",
               href: "#contact-visit-slab",
               linkText: "Send inquiry"
             }
@@ -248,7 +248,7 @@ export default function HomePage() {
           sentText="Thanks, I will reply soon"
           sendingText="Sending..."
           errorText="Not sent, please try again"
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-white-man-sitting-table_482257-123504.jpg"
+          imageSrc="https://img.b2bpic.net/free-photo/minimalist-office-interior-design_23-2151826254.jpg"
           address=""
           phone=""
           email="galacticwebdevelopment@gmail.com"
